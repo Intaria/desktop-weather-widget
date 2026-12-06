@@ -1,0 +1,1170 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Weather Widget package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Weather Widget\n"
+"Report-Msgid-Bugs-To: https://github.com/Intaria/desktop-weather-widget/issues\n"
+"POT-Creation-Date: 2026-12-06 14:59+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: contents/ui/configAppearance.qml:1501
+msgctxt "@info %1 size %2 family"
+msgid "%1pt %2"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1331
+msgid "0 = auto (120 px per chip). Increase if values are truncated."
+msgstr ""
+
+#: contents/ui/configGeneral.qml:85
+msgid "Adaptive (auto-fallback)"
+msgstr ""
+
+#: contents/ui/CompactView.qml:784
+msgid "Add a location"
+msgstr ""
+
+#: contents/ui/main.qml:281
+msgid "Alder"
+msgstr ""
+
+#: contents/ui/configLocation.qml:679
+msgid "Altitude:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:709
+msgid "Apparent (feels-like) temperature"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:749
+msgid "Apparent temperature"
+msgstr ""
+
+#: contents/config/config.qml:17
+msgid "Appearance"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2074 contents/ui/configAppearance.qml:2518
+msgid "Apply Settings?"
+msgstr ""
+
+#: contents/ui/configLocation.qml:531
+msgid "Apply detected location"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:723 contents/ui/configAppearance.qml:763
+msgid "Atmospheric pressure"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1197 contents/ui/configAppearance.qml:1273
+#: contents/ui/configAppearance.qml:1774
+msgid "Auto"
+msgstr ""
+
+#: contents/ui/configLocation.qml:369
+msgid "Auto-detected via GeoClue2."
+msgstr ""
+
+#: contents/ui/configLocation.qml:370
+msgid "Auto-detection updated coordinates."
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1468
+msgid "Automatic"
+msgstr ""
+
+#: contents/ui/configLocation.qml:567
+msgid "Automatically detect location"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2161
+msgid "Available"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:27
+msgid "BBC Weather (free)"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:136
+msgid "BBC Weather. Free, no API key needed."
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2119 contents/ui/configAppearance.qml:2561
+#: contents/ui/configLocation.qml:727
+msgid "Back"
+msgstr ""
+
+#: contents/ui/main.qml:284
+msgid "Birch"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:432 contents/ui/configAppearance.qml:2390
+msgid "Both  07:17 / 18:03"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:275 contents/ui/configAppearance.qml:387
+#: contents/ui/configAppearance.qml:481 contents/ui/configAppearance.qml:519
+msgid "Browse…"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1348
+msgid "Bullet  •"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2433 contents/ui/configAppearance.qml:2748
+msgid "Button guide"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:323 contents/ui/configAppearance.qml:2103
+#: contents/ui/configAppearance.qml:2546
+msgid "Cancel"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1766
+msgid "Cards height:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1962
+msgid "Celsius (°C)"
+msgstr ""
+
+#: contents/ui/configLocation.qml:603
+msgid "Change Location"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1486
+msgctxt "@action:button"
+msgid "Choose Style…"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1428
+msgid "Choose a Panel Font"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2467
+msgid "Choose a custom icon for this item"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:730
+msgid "City / location name"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:73
+msgid "Clear (day)"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:78
+msgid "Clear (night)"
+msgstr ""
+
+#: contents/ui/main.qml:318
+msgid "Clear night"
+msgstr ""
+
+#: contents/ui/main.qml:318
+msgid "Clear sky"
+msgstr ""
+
+#: contents/ui/configLocation.qml:600
+msgid "Click 'Change Location' to search and set your location manually."
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1167
+msgid "Colorful"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1079
+msgid "Compressed"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:679 contents/ui/DetailsView.qml:128
+msgid "Condition"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:177
+msgid "Condition Icons"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:348
+msgid "Configure icon — %1"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2304
+msgid "Configure icon…"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1651 contents/ui/configAppearance.qml:1842
+msgid "Configure…"
+msgstr ""
+
+#: contents/ui/configLocation.qml:496
+msgid "Confirm your location"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:737 contents/ui/configAppearance.qml:784
+msgid "Current moon phase"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:687
+msgid "Current temperature"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1535
+msgid "Custom"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1897
+msgid "Custom (set each unit manually)"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:204
+msgid "Custom per-condition icons"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1368
+msgid "Custom…"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1356
+msgid "Dash  –"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:150
+msgid "Data Refresh"
+msgstr ""
+
+#: contents/ui/FullView.qml:283
+msgid "Details"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2572
+msgid "Details Items"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1807
+msgid "Details items:"
+msgstr ""
+
+#: contents/ui/FullView.qml:124
+msgid "Detect / change location…"
+msgstr ""
+
+#: contents/ui/configLocation.qml:576
+msgid "Detecting…"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2342
+msgid "Disable item"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2093 contents/ui/configAppearance.qml:2537
+msgid "Discard"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1858
+msgid "Display"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:418 contents/ui/configAppearance.qml:1021
+msgid "Display mode:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:805
+msgid "Dominant pollen type and index"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2451
+msgid "Drag to reorder enabled items"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2763
+msgid "Drag to reorder shown items"
+msgstr ""
+
+#: contents/ui/main.qml:332
+msgid "Drizzle"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2342
+msgid "Enable item"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2497
+msgid "Enable or disable this item on the panel"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2161
+msgid "Enabled"
+msgstr ""
+
+#: contents/ui/configLocation.qml:728 contents/ui/configLocation.qml:737
+msgid "Enter Location"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1416
+msgid "Expand widget to fill available panel space"
+msgstr ""
+
+#: contents/ui/main.qml:241
+msgctxt "UV index or pollen level"
+msgid "Extreme"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1966
+msgid "Fahrenheit (°F)"
+msgstr ""
+
+#: contents/ui/WeatherService.qml:153
+msgid "Failed: %1"
+msgstr ""
+
+#: contents/ui/WeatherService.qml:151
+msgid "Failed: %1 — retrying…"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:708 contents/ui/configAppearance.qml:748
+#: contents/ui/DetailsView.qml:119
+msgid "Feels Like"
+msgstr ""
+
+#: contents/ui/FullView.qml:195
+msgid "Feels like: %1"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1415
+msgid "Fill panel:"
+msgstr ""
+
+#: contents/ui/main.qml:466
+msgid "First Quarter"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1531 contents/ui/configAppearance.qml:1704
+msgid "Flat Color (SVG)"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:98 contents/ui/main.qml:326
+msgid "Fog"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1523
+msgid "Font icons (default)"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1265
+msgid "Font size:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1678
+msgid "Footer:"
+msgstr ""
+
+#: contents/ui/FullView.qml:283
+msgid "Forecast"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1671
+msgid "Forecast days:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:134
+msgid "Free Norwegian Meteorological Institute service. No API key needed."
+msgstr ""
+
+#: contents/ui/configGeneral.qml:137
+msgid "Free and open-source. No API key needed. Recommended."
+msgstr ""
+
+#: contents/ui/main.qml:338
+msgid "Freezing drizzle"
+msgstr ""
+
+#: contents/ui/main.qml:348
+msgid "Freezing rain"
+msgstr ""
+
+#: contents/ui/main.qml:470
+msgid "Full Moon"
+msgstr ""
+
+#: contents/config/config.qml:11
+msgid "General"
+msgstr ""
+
+#: contents/ui/configLocation.qml:487
+msgid "GeoClue2 error while retrieving location."
+msgstr ""
+
+#: contents/ui/configLocation.qml:380
+msgid "GeoClue2 location unavailable on this system."
+msgstr ""
+
+#: contents/ui/main.qml:287
+msgid "Grass"
+msgstr ""
+
+#: contents/ui/main.qml:334
+msgid "Heavy drizzle"
+msgstr ""
+
+#: contents/ui/main.qml:344
+msgid "Heavy rain"
+msgstr ""
+
+#: contents/ui/main.qml:362
+msgid "Heavy showers"
+msgstr ""
+
+#: contents/ui/main.qml:354
+msgid "Heavy snow"
+msgstr ""
+
+#: contents/ui/main.qml:372
+msgid "Heavy thunderstorm with hail"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2602
+msgid "Hidden"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2705
+msgid "Hide from details"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2330
+msgid "Hide prefix icon"
+msgstr ""
+
+#: contents/ui/FullView.qml:225
+msgid "High"
+msgstr ""
+
+#: contents/ui/main.qml:238 contents/ui/main.qml:275
+msgctxt "UV index or pollen level"
+msgid "High"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1071
+msgid "Horizontal"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:715 contents/ui/configAppearance.qml:755
+#: contents/ui/DetailsView.qml:120
+msgid "Humidity"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1105
+msgid "Icon and temperature"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1138
+msgid "Icon first"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1113
+msgid "Icon only"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1189 contents/ui/configAppearance.qml:1726
+msgid "Icon size:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:193
+msgid "Icon source:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1515 contents/ui/configAppearance.qml:1692
+msgid "Icon theme:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:365
+msgid "Icon:"
+msgstr ""
+
+#: contents/ui/configLocation.qml:521
+msgid "If this looks correct, apply it. Otherwise, choose your location manually."
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1889
+msgid "Imperial (°F, mph, inHg, in)"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1049
+msgid "In a vertical panel, long item labels may be truncated. Consider using \"Simple\" mode, increasing the panel width, or reducing the font size."
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2049
+msgid ""
+"Individual dropdowns are editable only in Custom mode.\n"
+"Other presets set units automatically."
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1951
+msgid "Individual units"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:177
+msgid "Interval:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1400
+msgid "Item spacing:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1318
+msgid "Item width:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1130
+msgid "Items Order:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:199
+msgid "KDE System Icons (automatic, follows weather code)"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2085 contents/ui/configAppearance.qml:2529
+msgid "Keep Changes"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2524
+msgid "Keep the changes you made to Details Items?"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2080
+msgid "Keep the changes you made to Panel Items?"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2001
+msgid "Knots (kn)"
+msgstr ""
+
+#: contents/ui/main.qml:474
+msgid "Last Quarter"
+msgstr ""
+
+#: contents/ui/configLocation.qml:645
+msgid "Latitude:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1063
+msgid "Layout type:"
+msgstr ""
+
+#: contents/ui/main.qml:330
+msgid "Light drizzle"
+msgstr ""
+
+#: contents/ui/main.qml:336
+msgid "Light freezing drizzle"
+msgstr ""
+
+#: contents/ui/main.qml:346
+msgid "Light freezing rain"
+msgstr ""
+
+#: contents/ui/main.qml:340
+msgid "Light rain"
+msgstr ""
+
+#: contents/ui/main.qml:358
+msgid "Light showers"
+msgstr ""
+
+#: contents/ui/main.qml:350
+msgid "Light snow"
+msgstr ""
+
+#: contents/ui/main.qml:364
+msgid "Light snow showers"
+msgstr ""
+
+#: contents/ui/DetailsView.qml:199
+msgid "Loading details…"
+msgstr ""
+
+#: contents/ui/ForecastView.qml:39
+msgid "Loading forecast…"
+msgstr ""
+
+#: contents/ui/ForecastView.qml:215
+msgid "Loading hourly data…"
+msgstr ""
+
+#: contents/ui/configLocation.qml:782
+msgid "Loading locations…"
+msgstr ""
+
+#: contents/config/config.qml:6
+msgid "Location"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:729
+msgid "Location Name"
+msgstr ""
+
+#: contents/ui/configLocation.qml:578
+msgid "Location detection is depending on system configuration and permissions."
+msgstr ""
+
+#: contents/ui/configLocation.qml:615
+msgid "Location information"
+msgstr ""
+
+#: contents/ui/configLocation.qml:632
+msgid "Location name:"
+msgstr ""
+
+#: contents/ui/configLocation.qml:732
+msgid "Location:"
+msgstr ""
+
+#: contents/ui/configLocation.qml:662
+msgid "Longitude:"
+msgstr ""
+
+#: contents/ui/FullView.qml:246
+msgid "Low"
+msgstr ""
+
+#: contents/ui/main.qml:234 contents/ui/main.qml:271
+msgctxt "UV index or pollen level"
+msgid "Low"
+msgstr ""
+
+#: contents/ui/main.qml:320
+msgid "Mainly clear"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1201 contents/ui/configAppearance.qml:1277
+#: contents/ui/configAppearance.qml:1468 contents/ui/configAppearance.qml:1778
+msgid "Manual"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1885
+msgid "Metric (°C, km/h, hPa, mm)"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:992
+msgid "Misc"
+msgstr ""
+
+#: contents/ui/main.qml:236 contents/ui/main.qml:273
+msgctxt "UV index or pollen level"
+msgid "Moderate"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:736 contents/ui/configAppearance.qml:783
+#: contents/ui/DetailsView.qml:124
+msgid "Moon Phase"
+msgstr ""
+
+#: contents/ui/main.qml:290
+msgid "Mugwort"
+msgstr ""
+
+#: contents/ui/main.qml:462
+msgid "New Moon"
+msgstr ""
+
+#: contents/ui/DetailsView.qml:199
+msgid "No details data"
+msgstr ""
+
+#: contents/ui/ForecastView.qml:39
+msgid "No forecast data"
+msgstr ""
+
+#: contents/ui/FullView.qml:62
+msgid "No location set"
+msgstr ""
+
+#: contents/ui/configLocation.qml:785
+msgid "No weather stations found for '%1'"
+msgstr ""
+
+#: contents/ui/configLocation.qml:133
+msgid "None Selected"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1505
+msgid "Note: size may be reduced if the panel is not thick enough."
+msgstr ""
+
+#: contents/ui/configAppearance.qml:315
+msgid "OK"
+msgstr ""
+
+#: contents/ui/main.qml:293
+msgid "Olive"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:19
+msgid "Open-Meteo (recommended, free)"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:93 contents/ui/main.qml:324
+msgid "Overcast"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:984
+msgid "Panel"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2131
+msgid "Panel Items"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1016
+msgid "Panel display settings"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1448
+msgid "Panel font:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1422
+msgid "Panel items settings"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1616
+msgid "Panel items:"
+msgstr ""
+
+#: contents/ui/main.qml:322 contents/ui/main.qml:374
+msgid "Partly cloudy"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:83
+msgid "Partly cloudy (day)"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:88
+msgid "Partly cloudy (night)"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1352
+msgid "Pipe  |"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:804 contents/ui/DetailsView.qml:127
+msgid "Pollen"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:722 contents/ui/configAppearance.qml:762
+#: contents/ui/DetailsView.qml:121
+msgid "Pressure"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2018
+msgid "Pressure:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:113
+msgid "Provider:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:100
+msgid ""
+"Providers are tried in order until one succeeds:\n"
+"Open-Meteo → met.no → BBC Weather\n"
+"All are free and require no API key."
+msgstr ""
+
+#: contents/ui/main.qml:296
+msgid "Ragweed"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:103 contents/ui/main.qml:342
+msgid "Rain"
+msgstr ""
+
+#: contents/ui/configLocation.qml:581 contents/ui/FullView.qml:147
+msgid "Refresh"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:166
+msgid "Refresh weather automatically"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:756
+msgid "Relative humidity %"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:716
+msgid "Relative humidity percentage"
+msgstr ""
+
+#: contents/ui/configLocation.qml:378
+msgid "Requesting location from GeoClue2…"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:285 contents/ui/configAppearance.qml:488
+#: contents/ui/configAppearance.qml:526
+msgid "Reset"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:302
+msgid "Reset All to Defaults"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:398
+msgid "Reset to default"
+msgstr ""
+
+#: contents/ui/main.qml:328
+msgid "Rime fog"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1862
+msgid "Round values:"
+msgstr ""
+
+#: contents/ui/configLocation.qml:784
+msgid "Search a weather station to set your location"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1341
+msgid "Separator:"
+msgstr ""
+
+#: contents/ui/FullView.qml:72
+msgid "Set Location…"
+msgstr ""
+
+#: contents/ui/configLocation.qml:529
+msgid "Set manually"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1605
+msgid "Set your own icons…"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2482
+msgid "Show / hide the prefix icon on the panel"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2705
+msgid "Show in details"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2776
+msgid "Show or hide this detail item"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2330
+msgid "Show prefix icon"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1679
+msgid "Show update time and provider"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1097
+msgid "Show:"
+msgstr ""
+
+#: contents/ui/main.qml:360
+msgid "Showers"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2602
+msgid "Shown"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1029
+msgid "Simple (icon + temperature)"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1057
+msgid "Simple display mode settings"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1025
+msgid "Single line (all items at once)"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1550
+msgid "Size:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1364
+msgid "Small circle  ⚬"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:108 contents/ui/main.qml:352
+msgid "Snow"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:797 contents/ui/DetailsView.qml:126
+msgid "Snow Cover"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:798
+msgid "Snow depth"
+msgstr ""
+
+#: contents/ui/main.qml:356
+msgid "Snow grains"
+msgstr ""
+
+#: contents/ui/main.qml:366
+msgid "Snow showers"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1360
+msgid "Space"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:113
+msgid "Storm / Thunderstorm"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:777
+msgid "Sun rise & set times"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2377
+msgid "Sun times mode:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:2292
+msgid "Sun times options"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:694
+msgid "Sunrise and sunset times"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:462
+msgid "Sunrise icon:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:436 contents/ui/configAppearance.qml:2394
+msgid "Sunrise only  07:17"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:693 contents/ui/configAppearance.qml:776
+#: contents/ui/DetailsView.qml:123
+msgid "Sunrise/Sunset"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:500
+msgid "Sunset icon:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:440 contents/ui/configAppearance.qml:2398
+msgid "Sunset only   18:03"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1171
+msgid "Symbolic"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1527 contents/ui/configAppearance.qml:1700
+msgid "Symbolic (SVG)"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:686
+msgid "Temperature"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1142
+msgid "Temperature first"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1109
+msgid "Temperature only"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1956
+msgid "Temperature:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1475
+msgid "Text will follow the system font and expand to fill the available space."
+msgstr ""
+
+#: contents/ui/configAppearance.qml:218
+msgid "The condition icon will automatically reflect the current weather using your KDE system icon theme. No customisation is needed."
+msgstr ""
+
+#: contents/ui/main.qml:368
+msgid "Thunderstorm"
+msgstr ""
+
+#: contents/ui/main.qml:370
+msgid "Thunderstorm with hail"
+msgstr ""
+
+#: contents/ui/configLocation.qml:692
+msgid "Timezone:"
+msgstr ""
+
+#: contents/ui/ForecastView.qml:105
+msgid "Today"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:790 contents/ui/DetailsView.qml:125
+msgid "UV Index"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:791
+msgid "Ultraviolet index"
+msgstr ""
+
+#: contents/ui/configLocation.qml:466
+msgid "Unable to get valid position from GeoClue2."
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1881
+msgid "Unit preset:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1876
+msgid "Units"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:428 contents/ui/configAppearance.qml:2386
+msgid "Upcoming (next sunrise or sunset)"
+msgstr ""
+
+#: contents/ui/WeatherService.qml:419
+msgid "Updated %1 (BBC Weather)"
+msgstr ""
+
+#: contents/ui/WeatherService.qml:222
+msgid "Updated %1 (Open-Meteo)"
+msgstr ""
+
+#: contents/ui/WeatherService.qml:308
+msgid "Updated %1 (met.no)"
+msgstr ""
+
+#: contents/ui/FullView.qml:131
+msgid "Updating…"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1893
+msgid "Use KDE locale settings"
+msgstr ""
+
+#: contents/ui/configLocation.qml:590
+msgid "Use manual location"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1597
+msgid "Uses KDE system icons by default. Click the button to customise each item's icon."
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1870
+msgid "Values are rounded to whole numbers"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1870
+msgid "Values show decimal places"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1075
+msgid "Vertical"
+msgstr ""
+
+#: contents/ui/main.qml:240 contents/ui/main.qml:277
+msgctxt "UV index or pollen level"
+msgid "Very High"
+msgstr ""
+
+#: contents/ui/main.qml:476
+msgid "Waning Crescent"
+msgstr ""
+
+#: contents/ui/main.qml:472
+msgid "Waning Gibbous"
+msgstr ""
+
+#: contents/ui/main.qml:464
+msgid "Waxing Crescent"
+msgstr ""
+
+#: contents/ui/main.qml:468
+msgid "Waxing Gibbous"
+msgstr ""
+
+#: contents/ui/configLocation.qml:516
+msgid "We detected your coordinates: <b>%1°, %2°</b>."
+msgstr ""
+
+#: contents/ui/configLocation.qml:515
+msgid "We detected your location as: <b>%1</b>."
+msgstr ""
+
+#: contents/ui/configGeneral.qml:54
+msgid "Weather Provider"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:680
+msgid "Weather icon + condition text"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1159
+msgid "Weather icon style:"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:988
+msgid "Widget"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1686
+msgid "Widget items"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1667
+msgid "Widget settings"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:700 contents/ui/configAppearance.qml:769
+#: contents/ui/DetailsView.qml:122
+msgid "Wind"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:770
+msgid "Wind speed + direction"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:701
+msgid "Wind speed and direction"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1983
+msgid "Wind speed:"
+msgstr ""
+
+#: contents/ui/main.qml:252
+msgid "cm"
+msgstr ""
+
+#: contents/ui/main.qml:251
+msgid "in"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:23
+msgid "met.no (free)"
+msgstr ""
+
+#: contents/ui/configGeneral.qml:186
+msgid "minutes"
+msgstr ""
+
+#: contents/ui/configAppearance.qml:1327
+msgid "px"
+msgstr ""

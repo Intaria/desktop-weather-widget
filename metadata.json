@@ -1,0 +1,30 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "intaria.desktop-weather-widget",
+    "Name": "Weather Widget",
+    "Name[ru]": "Виджет погоды",
+
+    "Description": "Weather widget for the KDE Plasma panel and desktop",
+    "Description[ru]": "Виджет погоды для панели и рабочего стола KDE Plasma",
+
+    "Icon": "weather-clear",
+    "Category": "Environment and Weather",
+    "License": "GPL-2.0-or-later",
+
+    "Authors": [
+      {
+        "Name": "Petar Nedyalkov",
+        "Email": "petar.nedyalkov91@gmail.com",
+        "Role": "Author of the original widget"
+      }
+    ],
+
+    "Version": "1.0.0",
+    "Website": "https://github.com/Intaria/desktop-weather-widget",
+    "BugReportUrl": "https://github.com/Intaria/desktop-weather-widget/issues"
+  },
+
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-MainScript": "ui/main.qml"
+}

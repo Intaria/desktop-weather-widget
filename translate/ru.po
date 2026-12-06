@@ -1,0 +1,1205 @@
+# Russian translation for Weather Widget
+# Copyright (C) 2026
+# This file is distributed under the same license as the Weather Widget package.
+# Dmaliog, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Weather Widget\n"
+"Report-Msgid-Bugs-To: https://github.com/Intaria/desktop-weather-widget/"
+"issues\n"
+"POT-Creation-Date: 2026-12-06 14:59+0500\n"
+"PO-Revision-Date: 2026-03-15 12:00+0300\n"
+"Last-Translator: dmaliog\n"
+"Language-Team: Russian <kde-russian@lists.kde.ru>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: contents/ui/configAppearance.qml:1501
+msgctxt "@info %1 size %2 family"
+msgid "%1pt %2"
+msgstr "%1pt %2"
+
+#: contents/ui/configAppearance.qml:1331
+msgid "0 = auto (120 px per chip). Increase if values are truncated."
+msgstr ""
+"0 = авто (120 пикселей на элемент). Увеличьте, если значения обрезаются."
+
+#: contents/ui/configGeneral.qml:85
+msgid "Adaptive (auto-fallback)"
+msgstr "Адаптивный (автозамена)"
+
+#: contents/ui/CompactView.qml:784
+msgid "Add a location"
+msgstr "Добавить местоположение"
+
+#: contents/ui/main.qml:281
+msgid "Alder"
+msgstr "Ольха"
+
+#: contents/ui/configLocation.qml:679
+msgid "Altitude:"
+msgstr "Высота над уровнем моря:"
+
+#: contents/ui/configAppearance.qml:709
+msgid "Apparent (feels-like) temperature"
+msgstr "Ощущаемая температура"
+
+#: contents/ui/configAppearance.qml:749
+msgid "Apparent temperature"
+msgstr "Ощущаемая температура"
+
+#: contents/config/config.qml:17
+msgid "Appearance"
+msgstr "Внешний вид"
+
+#: contents/ui/configAppearance.qml:2074 contents/ui/configAppearance.qml:2518
+msgid "Apply Settings?"
+msgstr "Применить настройки?"
+
+#: contents/ui/configLocation.qml:531
+msgid "Apply detected location"
+msgstr "Применить обнаруженное местоположение"
+
+#: contents/ui/configAppearance.qml:723 contents/ui/configAppearance.qml:763
+msgid "Atmospheric pressure"
+msgstr "Атмосферное давление"
+
+#: contents/ui/configAppearance.qml:1197 contents/ui/configAppearance.qml:1273
+#: contents/ui/configAppearance.qml:1774
+msgid "Auto"
+msgstr "Авто"
+
+#: contents/ui/configLocation.qml:369
+msgid "Auto-detected via GeoClue2."
+msgstr "Автоопределение через GeoClue2."
+
+#: contents/ui/configLocation.qml:370
+msgid "Auto-detection updated coordinates."
+msgstr "Автоопределение обновило координаты."
+
+#: contents/ui/configAppearance.qml:1468
+msgid "Automatic"
+msgstr "Автоматически"
+
+#: contents/ui/configLocation.qml:567
+msgid "Automatically detect location"
+msgstr "Автоматически определять местоположение"
+
+#: contents/ui/configAppearance.qml:2161
+msgid "Available"
+msgstr "Доступно"
+
+#: contents/ui/configGeneral.qml:27
+msgid "BBC Weather (free)"
+msgstr "BBC Weather (бесплатно)"
+
+#: contents/ui/configGeneral.qml:136
+msgid "BBC Weather. Free, no API key needed."
+msgstr "BBC Weather. Бесплатно, без API-ключа."
+
+#: contents/ui/configAppearance.qml:2119 contents/ui/configAppearance.qml:2561
+#: contents/ui/configLocation.qml:727
+msgid "Back"
+msgstr "Назад"
+
+#: contents/ui/main.qml:284
+msgid "Birch"
+msgstr "Берёза"
+
+#: contents/ui/configAppearance.qml:432 contents/ui/configAppearance.qml:2390
+msgid "Both  07:17 / 18:03"
+msgstr "Оба  07:17 / 18:03"
+
+#: contents/ui/configAppearance.qml:275 contents/ui/configAppearance.qml:387
+#: contents/ui/configAppearance.qml:481 contents/ui/configAppearance.qml:519
+msgid "Browse…"
+msgstr "Обзор…"
+
+#: contents/ui/configAppearance.qml:1348
+msgid "Bullet  •"
+msgstr "Маркер  •"
+
+#: contents/ui/configAppearance.qml:2433 contents/ui/configAppearance.qml:2748
+msgid "Button guide"
+msgstr "Подсказка по кнопкам"
+
+#: contents/ui/configAppearance.qml:323 contents/ui/configAppearance.qml:2103
+#: contents/ui/configAppearance.qml:2546
+msgid "Cancel"
+msgstr "Отмена"
+
+#: contents/ui/configAppearance.qml:1766
+msgid "Cards height:"
+msgstr "Высота карточек:"
+
+#: contents/ui/configAppearance.qml:1962
+msgid "Celsius (°C)"
+msgstr "Цельсий (°C)"
+
+#: contents/ui/configLocation.qml:603
+msgid "Change Location"
+msgstr "Изменить местоположение"
+
+#: contents/ui/configAppearance.qml:1486
+msgctxt "@action:button"
+msgid "Choose Style…"
+msgstr "Выбрать стиль…"
+
+#: contents/ui/configAppearance.qml:1428
+msgid "Choose a Panel Font"
+msgstr "Выберите шрифт панели"
+
+#: contents/ui/configAppearance.qml:2467
+msgid "Choose a custom icon for this item"
+msgstr "Выберите пользовательский значок для этого элемента"
+
+#: contents/ui/configAppearance.qml:730
+msgid "City / location name"
+msgstr "Название города / местоположения"
+
+#: contents/ui/configAppearance.qml:73
+msgid "Clear (day)"
+msgstr "Ясно (день)"
+
+#: contents/ui/configAppearance.qml:78
+msgid "Clear (night)"
+msgstr "Ясно (ночь)"
+
+#: contents/ui/main.qml:318
+msgid "Clear night"
+msgstr "Ясная ночь"
+
+#: contents/ui/main.qml:318
+msgid "Clear sky"
+msgstr "Ясное небо"
+
+#: contents/ui/configLocation.qml:600
+msgid "Click 'Change Location' to search and set your location manually."
+msgstr ""
+"Нажмите «Изменить местоположение», чтобы найти и задать местоположение "
+"вручную."
+
+#: contents/ui/configAppearance.qml:1167
+msgid "Colorful"
+msgstr "Цветные"
+
+#: contents/ui/configAppearance.qml:1079
+msgid "Compressed"
+msgstr "Сжатый"
+
+#: contents/ui/configAppearance.qml:679 contents/ui/DetailsView.qml:128
+msgid "Condition"
+msgstr "Состояние"
+
+#: contents/ui/configAppearance.qml:177
+msgid "Condition Icons"
+msgstr "Значки состояния погоды"
+
+#: contents/ui/configAppearance.qml:348
+msgid "Configure icon — %1"
+msgstr "Настроить значок — %1"
+
+#: contents/ui/configAppearance.qml:2304
+msgid "Configure icon…"
+msgstr "Настроить значок…"
+
+#: contents/ui/configAppearance.qml:1651 contents/ui/configAppearance.qml:1842
+msgid "Configure…"
+msgstr "Настроить…"
+
+#: contents/ui/configLocation.qml:496
+msgid "Confirm your location"
+msgstr "Подтвердите ваше местоположение"
+
+#: contents/ui/configAppearance.qml:737 contents/ui/configAppearance.qml:784
+msgid "Current moon phase"
+msgstr "Текущая фаза луны"
+
+#: contents/ui/configAppearance.qml:687
+msgid "Current temperature"
+msgstr "Текущая температура"
+
+#: contents/ui/configAppearance.qml:1535
+msgid "Custom"
+msgstr "Пользовательский"
+
+#: contents/ui/configAppearance.qml:1897
+msgid "Custom (set each unit manually)"
+msgstr "Пользовательский (задать каждую единицу вручную)"
+
+#: contents/ui/configAppearance.qml:204
+msgid "Custom per-condition icons"
+msgstr "Пользовательские значки для каждого состояния"
+
+#: contents/ui/configAppearance.qml:1368
+msgid "Custom…"
+msgstr "Пользовательский…"
+
+#: contents/ui/configAppearance.qml:1356
+msgid "Dash  –"
+msgstr "Тире  –"
+
+#: contents/ui/configGeneral.qml:150
+msgid "Data Refresh"
+msgstr "Обновление данных"
+
+#: contents/ui/FullView.qml:283
+msgid "Details"
+msgstr "Подробно"
+
+#: contents/ui/configAppearance.qml:2572
+msgid "Details Items"
+msgstr "Элементы подробностей"
+
+#: contents/ui/configAppearance.qml:1807
+msgid "Details items:"
+msgstr "Элементы подробностей:"
+
+#: contents/ui/FullView.qml:124
+msgid "Detect / change location…"
+msgstr "Определить / изменить местоположение…"
+
+#: contents/ui/configLocation.qml:576
+msgid "Detecting…"
+msgstr "Определение…"
+
+#: contents/ui/configAppearance.qml:2342
+msgid "Disable item"
+msgstr "Отключить элемент"
+
+#: contents/ui/configAppearance.qml:2093 contents/ui/configAppearance.qml:2537
+msgid "Discard"
+msgstr "Отменить"
+
+#: contents/ui/configAppearance.qml:1858
+msgid "Display"
+msgstr "Отображение"
+
+#: contents/ui/configAppearance.qml:418 contents/ui/configAppearance.qml:1021
+msgid "Display mode:"
+msgstr "Режим отображения:"
+
+#: contents/ui/configAppearance.qml:805
+msgid "Dominant pollen type and index"
+msgstr "Преобладающий тип пыльцы и индекс"
+
+#: contents/ui/configAppearance.qml:2451
+msgid "Drag to reorder enabled items"
+msgstr "Перетащите, чтобы изменить порядок включенных элементов"
+
+#: contents/ui/configAppearance.qml:2763
+msgid "Drag to reorder shown items"
+msgstr "Перетащите, чтобы изменить порядок отображаемых элементов"
+
+#: contents/ui/main.qml:332
+msgid "Drizzle"
+msgstr "Морось"
+
+#: contents/ui/configAppearance.qml:2342
+msgid "Enable item"
+msgstr "Включить элемент"
+
+#: contents/ui/configAppearance.qml:2497
+msgid "Enable or disable this item on the panel"
+msgstr "Включить или отключить этот элемент на панели"
+
+#: contents/ui/configAppearance.qml:2161
+msgid "Enabled"
+msgstr "Включено"
+
+#: contents/ui/configLocation.qml:728 contents/ui/configLocation.qml:737
+msgid "Enter Location"
+msgstr "Введите местоположение"
+
+#: contents/ui/configAppearance.qml:1416
+msgid "Expand widget to fill available panel space"
+msgstr "Расширить виджет, чтобы заполнить доступное место на панели"
+
+#: contents/ui/main.qml:241
+msgctxt "UV index or pollen level"
+msgid "Extreme"
+msgstr "Экстремальный"
+
+#: contents/ui/configAppearance.qml:1966
+msgid "Fahrenheit (°F)"
+msgstr "Фаренгейт (°F)"
+
+#: contents/ui/WeatherService.qml:153
+msgid "Failed: %1"
+msgstr "Ошибка: %1"
+
+#: contents/ui/WeatherService.qml:151
+msgid "Failed: %1 — retrying…"
+msgstr "Ошибка: %1 — повторная попытка…"
+
+#: contents/ui/configAppearance.qml:708 contents/ui/configAppearance.qml:748
+#: contents/ui/DetailsView.qml:119
+msgid "Feels Like"
+msgstr "Ощущается как"
+
+#: contents/ui/FullView.qml:195
+msgid "Feels like: %1"
+msgstr "Ощущается как: %1"
+
+#: contents/ui/configAppearance.qml:1415
+msgid "Fill panel:"
+msgstr "Заполнить панель:"
+
+#: contents/ui/main.qml:466
+msgid "First Quarter"
+msgstr "Первая четверть"
+
+#: contents/ui/configAppearance.qml:1531 contents/ui/configAppearance.qml:1704
+msgid "Flat Color (SVG)"
+msgstr "Плоский цвет (SVG)"
+
+#: contents/ui/configAppearance.qml:98 contents/ui/main.qml:326
+msgid "Fog"
+msgstr "Туман"
+
+#: contents/ui/configAppearance.qml:1523
+msgid "Font icons (default)"
+msgstr "Шрифтовые значки (по умолчанию)"
+
+#: contents/ui/configAppearance.qml:1265
+msgid "Font size:"
+msgstr "Размер шрифта:"
+
+#: contents/ui/configAppearance.qml:1678
+msgid "Footer:"
+msgstr "Нижний колонтитул:"
+
+#: contents/ui/FullView.qml:283
+msgid "Forecast"
+msgstr "Прогноз"
+
+#: contents/ui/configAppearance.qml:1671
+msgid "Forecast days:"
+msgstr "Дней прогноза:"
+
+#: contents/ui/configGeneral.qml:134
+msgid "Free Norwegian Meteorological Institute service. No API key needed."
+msgstr ""
+"Бесплатный сервис Норвежского метеорологического института. Ключ API не "
+"требуется."
+
+#: contents/ui/configGeneral.qml:137
+msgid "Free and open-source. No API key needed. Recommended."
+msgstr "Бесплатный и открытый. Ключ API не требуется. Рекомендуется."
+
+#: contents/ui/main.qml:338
+msgid "Freezing drizzle"
+msgstr "Ледяная морось"
+
+#: contents/ui/main.qml:348
+msgid "Freezing rain"
+msgstr "Ледяной дождь"
+
+#: contents/ui/main.qml:470
+msgid "Full Moon"
+msgstr "Полнолуние"
+
+#: contents/config/config.qml:11
+msgid "General"
+msgstr "Основные"
+
+#: contents/ui/configLocation.qml:487
+msgid "GeoClue2 error while retrieving location."
+msgstr "Ошибка GeoClue2 при получении местоположения."
+
+#: contents/ui/configLocation.qml:380
+msgid "GeoClue2 location unavailable on this system."
+msgstr "Определение местоположения через GeoClue2 недоступно в этой системе."
+
+#: contents/ui/main.qml:287
+msgid "Grass"
+msgstr "Злаки"
+
+#: contents/ui/main.qml:334
+msgid "Heavy drizzle"
+msgstr "Сильная морось"
+
+#: contents/ui/main.qml:344
+msgid "Heavy rain"
+msgstr "Сильный дождь"
+
+#: contents/ui/main.qml:362
+msgid "Heavy showers"
+msgstr "Сильные ливни"
+
+#: contents/ui/main.qml:354
+msgid "Heavy snow"
+msgstr "Сильный снег"
+
+#: contents/ui/main.qml:372
+msgid "Heavy thunderstorm with hail"
+msgstr "Сильная гроза с градом"
+
+#: contents/ui/configAppearance.qml:2602
+msgid "Hidden"
+msgstr "Скрыто"
+
+#: contents/ui/configAppearance.qml:2705
+msgid "Hide from details"
+msgstr "Скрыть в подробностях"
+
+#: contents/ui/configAppearance.qml:2330
+msgid "Hide prefix icon"
+msgstr "Скрыть значок-префикс"
+
+#: contents/ui/FullView.qml:225
+msgid "High"
+msgstr "Макс"
+
+#: contents/ui/main.qml:238 contents/ui/main.qml:275
+msgctxt "UV index or pollen level"
+msgid "High"
+msgstr "Высокий"
+
+#: contents/ui/configAppearance.qml:1071
+msgid "Horizontal"
+msgstr "Горизонтальный"
+
+#: contents/ui/configAppearance.qml:715 contents/ui/configAppearance.qml:755
+#: contents/ui/DetailsView.qml:120
+msgid "Humidity"
+msgstr "Влажность"
+
+#: contents/ui/configAppearance.qml:1105
+msgid "Icon and temperature"
+msgstr "Значок и температура"
+
+#: contents/ui/configAppearance.qml:1138
+msgid "Icon first"
+msgstr "Сначала значок"
+
+#: contents/ui/configAppearance.qml:1113
+msgid "Icon only"
+msgstr "Только значок"
+
+#: contents/ui/configAppearance.qml:1189 contents/ui/configAppearance.qml:1726
+msgid "Icon size:"
+msgstr "Размер значка:"
+
+#: contents/ui/configAppearance.qml:193
+msgid "Icon source:"
+msgstr "Источник значков:"
+
+#: contents/ui/configAppearance.qml:1515 contents/ui/configAppearance.qml:1692
+msgid "Icon theme:"
+msgstr "Тема значков:"
+
+#: contents/ui/configAppearance.qml:365
+msgid "Icon:"
+msgstr "Значок:"
+
+#: contents/ui/configLocation.qml:521
+msgid ""
+"If this looks correct, apply it. Otherwise, choose your location manually."
+msgstr ""
+"Если это верно, примените. В противном случае выберите местоположение "
+"вручную."
+
+#: contents/ui/configAppearance.qml:1889
+msgid "Imperial (°F, mph, inHg, in)"
+msgstr "Имперские (°F, миль/ч, дюймы рт. ст., дюймы)"
+
+#: contents/ui/configAppearance.qml:1049
+msgid ""
+"In a vertical panel, long item labels may be truncated. Consider using "
+"\"Simple\" mode, increasing the panel width, or reducing the font size."
+msgstr ""
+"На вертикальной панели длинные названия элементов могут обрезаться. "
+"Попробуйте использовать «Простой» режим, увеличить ширину панели или "
+"уменьшить размер шрифта."
+
+#: contents/ui/configAppearance.qml:2049
+msgid ""
+"Individual dropdowns are editable only in Custom mode.\n"
+"Other presets set units automatically."
+msgstr ""
+"Отдельные раскрывающиеся списки доступны для редактирования только в "
+"пользовательском режиме.\n"
+"Другие предустановки задают единицы автоматически."
+
+#: contents/ui/configAppearance.qml:1951
+msgid "Individual units"
+msgstr "Отдельные единицы"
+
+#: contents/ui/configGeneral.qml:177
+msgid "Interval:"
+msgstr "Интервал:"
+
+#: contents/ui/configAppearance.qml:1400
+msgid "Item spacing:"
+msgstr "Интервал между элементами:"
+
+#: contents/ui/configAppearance.qml:1318
+msgid "Item width:"
+msgstr "Ширина элемента:"
+
+#: contents/ui/configAppearance.qml:1130
+msgid "Items Order:"
+msgstr "Порядок элементов:"
+
+#: contents/ui/configAppearance.qml:199
+msgid "KDE System Icons (automatic, follows weather code)"
+msgstr "Системные значки KDE (автоматически, по коду погоды)"
+
+#: contents/ui/configAppearance.qml:2085 contents/ui/configAppearance.qml:2529
+msgid "Keep Changes"
+msgstr "Сохранить изменения"
+
+#: contents/ui/configAppearance.qml:2524
+msgid "Keep the changes you made to Details Items?"
+msgstr "Сохранить изменения, внесенные в элементы подробностей?"
+
+#: contents/ui/configAppearance.qml:2080
+msgid "Keep the changes you made to Panel Items?"
+msgstr "Сохранить изменения, внесенные в элементы панели?"
+
+#: contents/ui/configAppearance.qml:2001
+msgid "Knots (kn)"
+msgstr "Узлы (уз)"
+
+#: contents/ui/main.qml:474
+msgid "Last Quarter"
+msgstr "Последняя четверть"
+
+#: contents/ui/configLocation.qml:645
+msgid "Latitude:"
+msgstr "Широта:"
+
+#: contents/ui/configAppearance.qml:1063
+msgid "Layout type:"
+msgstr "Тип макета:"
+
+#: contents/ui/main.qml:330
+msgid "Light drizzle"
+msgstr "Легкая морось"
+
+#: contents/ui/main.qml:336
+msgid "Light freezing drizzle"
+msgstr "Легкая ледяная морось"
+
+#: contents/ui/main.qml:346
+msgid "Light freezing rain"
+msgstr "Небольшой ледяной дождь"
+
+#: contents/ui/main.qml:340
+msgid "Light rain"
+msgstr "Небольшой дождь"
+
+#: contents/ui/main.qml:358
+msgid "Light showers"
+msgstr "Слабые ливни"
+
+#: contents/ui/main.qml:350
+msgid "Light snow"
+msgstr "Небольшой снег"
+
+#: contents/ui/main.qml:364
+msgid "Light snow showers"
+msgstr "Небольшой снегопад"
+
+#: contents/ui/DetailsView.qml:199
+msgid "Loading details…"
+msgstr "Загрузка подробностей…"
+
+#: contents/ui/ForecastView.qml:39
+msgid "Loading forecast…"
+msgstr "Загрузка прогноза…"
+
+#: contents/ui/ForecastView.qml:215
+msgid "Loading hourly data…"
+msgstr "Загрузка почасовых данных…"
+
+#: contents/ui/configLocation.qml:782
+msgid "Loading locations…"
+msgstr "Загрузка местоположений…"
+
+#: contents/config/config.qml:6
+msgid "Location"
+msgstr "Местоположение"
+
+#: contents/ui/configAppearance.qml:729
+msgid "Location Name"
+msgstr "Название местоположения"
+
+#: contents/ui/configLocation.qml:578
+msgid ""
+"Location detection is depending on system configuration and permissions."
+msgstr ""
+"Определение местоположения зависит от конфигурации системы и разрешений."
+
+#: contents/ui/configLocation.qml:615
+msgid "Location information"
+msgstr "Информация о местоположении"
+
+#: contents/ui/configLocation.qml:632
+msgid "Location name:"
+msgstr "Название местоположения:"
+
+#: contents/ui/configLocation.qml:732
+msgid "Location:"
+msgstr "Местоположение:"
+
+#: contents/ui/configLocation.qml:662
+msgid "Longitude:"
+msgstr "Долгота:"
+
+#: contents/ui/FullView.qml:246
+msgid "Low"
+msgstr "Мин"
+
+#: contents/ui/main.qml:234 contents/ui/main.qml:271
+msgctxt "UV index or pollen level"
+msgid "Low"
+msgstr "Низкий"
+
+#: contents/ui/main.qml:320
+msgid "Mainly clear"
+msgstr "Преимущественно ясно"
+
+#: contents/ui/configAppearance.qml:1201 contents/ui/configAppearance.qml:1277
+#: contents/ui/configAppearance.qml:1468 contents/ui/configAppearance.qml:1778
+msgid "Manual"
+msgstr "Вручную"
+
+#: contents/ui/configAppearance.qml:1885
+msgid "Metric (°C, km/h, hPa, mm)"
+msgstr "Метрические (°C, км/ч, гПа, мм)"
+
+#: contents/ui/configAppearance.qml:992
+msgid "Misc"
+msgstr "Разное"
+
+#: contents/ui/main.qml:236 contents/ui/main.qml:273
+msgctxt "UV index or pollen level"
+msgid "Moderate"
+msgstr "Умеренный"
+
+#: contents/ui/configAppearance.qml:736 contents/ui/configAppearance.qml:783
+#: contents/ui/DetailsView.qml:124
+msgid "Moon Phase"
+msgstr "Фаза луны"
+
+#: contents/ui/main.qml:290
+msgid "Mugwort"
+msgstr "Полынь"
+
+#: contents/ui/main.qml:462
+msgid "New Moon"
+msgstr "Новолуние"
+
+#: contents/ui/DetailsView.qml:199
+msgid "No details data"
+msgstr "Нет данных подробностей"
+
+#: contents/ui/ForecastView.qml:39
+msgid "No forecast data"
+msgstr "Нет данных прогноза"
+
+#: contents/ui/FullView.qml:62
+msgid "No location set"
+msgstr "Местоположение не задано"
+
+#: contents/ui/configLocation.qml:785
+msgid "No weather stations found for '%1'"
+msgstr "Метеостанции для '%1' не найдены"
+
+#: contents/ui/configLocation.qml:133
+msgid "None Selected"
+msgstr "Ничего не выбрано"
+
+#: contents/ui/configAppearance.qml:1505
+msgid "Note: size may be reduced if the panel is not thick enough."
+msgstr ""
+"Примечание: размер может быть уменьшен, если панель недостаточно толстая."
+
+#: contents/ui/configAppearance.qml:315
+msgid "OK"
+msgstr "ОК"
+
+#: contents/ui/main.qml:293
+msgid "Olive"
+msgstr "Олива"
+
+#: contents/ui/configGeneral.qml:19
+msgid "Open-Meteo (recommended, free)"
+msgstr "Open-Meteo (рекомендуется, бесплатно)"
+
+#: contents/ui/configAppearance.qml:93 contents/ui/main.qml:324
+msgid "Overcast"
+msgstr "Пасмурно"
+
+#: contents/ui/configAppearance.qml:984
+msgid "Panel"
+msgstr "Панель"
+
+#: contents/ui/configAppearance.qml:2131
+msgid "Panel Items"
+msgstr "Элементы панели"
+
+#: contents/ui/configAppearance.qml:1016
+msgid "Panel display settings"
+msgstr "Настройки отображения на панели"
+
+#: contents/ui/configAppearance.qml:1448
+msgid "Panel font:"
+msgstr "Шрифт панели:"
+
+#: contents/ui/configAppearance.qml:1422
+msgid "Panel items settings"
+msgstr "Настройки элементов панели"
+
+#: contents/ui/configAppearance.qml:1616
+msgid "Panel items:"
+msgstr "Элементы панели:"
+
+#: contents/ui/main.qml:322 contents/ui/main.qml:374
+msgid "Partly cloudy"
+msgstr "Переменная облачность"
+
+#: contents/ui/configAppearance.qml:83
+msgid "Partly cloudy (day)"
+msgstr "Переменная облачность (день)"
+
+#: contents/ui/configAppearance.qml:88
+msgid "Partly cloudy (night)"
+msgstr "Переменная облачность (ночь)"
+
+#: contents/ui/configAppearance.qml:1352
+msgid "Pipe  |"
+msgstr "Вертикальная черта  |"
+
+#: contents/ui/configAppearance.qml:804 contents/ui/DetailsView.qml:127
+msgid "Pollen"
+msgstr "Пыльца"
+
+#: contents/ui/configAppearance.qml:722 contents/ui/configAppearance.qml:762
+#: contents/ui/DetailsView.qml:121
+msgid "Pressure"
+msgstr "Давление"
+
+#: contents/ui/configAppearance.qml:2018
+msgid "Pressure:"
+msgstr "Давление:"
+
+#: contents/ui/configGeneral.qml:113
+msgid "Provider:"
+msgstr "Провайдер:"
+
+#: contents/ui/configGeneral.qml:100
+msgid ""
+"Providers are tried in order until one succeeds:\n"
+"Open-Meteo → met.no → BBC Weather\n"
+"All are free and require no API key."
+msgstr ""
+"Провайдеры перебираются по порядку, пока один не сработает:\n"
+"Open-Meteo → met.no → BBC Weather\n"
+"Все бесплатны и не требуют ключа API."
+
+#: contents/ui/main.qml:296
+msgid "Ragweed"
+msgstr "Амброзия"
+
+#: contents/ui/configAppearance.qml:103 contents/ui/main.qml:342
+msgid "Rain"
+msgstr "Дождь"
+
+#: contents/ui/configLocation.qml:581 contents/ui/FullView.qml:147
+msgid "Refresh"
+msgstr "Обновить"
+
+#: contents/ui/configGeneral.qml:166
+msgid "Refresh weather automatically"
+msgstr "Обновлять погоду автоматически"
+
+#: contents/ui/configAppearance.qml:756
+msgid "Relative humidity %"
+msgstr "Относительная влажность %"
+
+#: contents/ui/configAppearance.qml:716
+msgid "Relative humidity percentage"
+msgstr "Процент относительной влажности"
+
+#: contents/ui/configLocation.qml:378
+msgid "Requesting location from GeoClue2…"
+msgstr "Запрос местоположения от GeoClue2…"
+
+#: contents/ui/configAppearance.qml:285 contents/ui/configAppearance.qml:488
+#: contents/ui/configAppearance.qml:526
+msgid "Reset"
+msgstr "Сбросить"
+
+#: contents/ui/configAppearance.qml:302
+msgid "Reset All to Defaults"
+msgstr "Сбросить всё к умолчаниям"
+
+#: contents/ui/configAppearance.qml:398
+msgid "Reset to default"
+msgstr "Сбросить к умолчанию"
+
+#: contents/ui/main.qml:328
+msgid "Rime fog"
+msgstr "Ледяной туман"
+
+#: contents/ui/configAppearance.qml:1862
+msgid "Round values:"
+msgstr "Округление значений:"
+
+#: contents/ui/configLocation.qml:784
+msgid "Search a weather station to set your location"
+msgstr "Найдите метеостанцию, чтобы задать местоположение"
+
+#: contents/ui/configAppearance.qml:1341
+msgid "Separator:"
+msgstr "Разделитель:"
+
+#: contents/ui/FullView.qml:72
+msgid "Set Location…"
+msgstr "Задать местоположение…"
+
+#: contents/ui/configLocation.qml:529
+msgid "Set manually"
+msgstr "Задать вручную"
+
+#: contents/ui/configAppearance.qml:1605
+msgid "Set your own icons…"
+msgstr "Задать свои значки…"
+
+#: contents/ui/configAppearance.qml:2482
+msgid "Show / hide the prefix icon on the panel"
+msgstr "Показать / скрыть значок-префикс на панели"
+
+#: contents/ui/configAppearance.qml:2705
+msgid "Show in details"
+msgstr "Показать в подробностях"
+
+#: contents/ui/configAppearance.qml:2776
+msgid "Show or hide this detail item"
+msgstr "Показать или скрыть этот элемент подробностей"
+
+#: contents/ui/configAppearance.qml:2330
+msgid "Show prefix icon"
+msgstr "Показать значок-префикс"
+
+#: contents/ui/configAppearance.qml:1679
+msgid "Show update time and provider"
+msgstr "Показывать время обновления и провайдера"
+
+#: contents/ui/configAppearance.qml:1097
+msgid "Show:"
+msgstr "Показывать:"
+
+#: contents/ui/main.qml:360
+msgid "Showers"
+msgstr "Ливни"
+
+#: contents/ui/configAppearance.qml:2602
+msgid "Shown"
+msgstr "Показано"
+
+#: contents/ui/configAppearance.qml:1029
+msgid "Simple (icon + temperature)"
+msgstr "Простой (значок + температура)"
+
+#: contents/ui/configAppearance.qml:1057
+msgid "Simple display mode settings"
+msgstr "Настройки простого режима отображения"
+
+#: contents/ui/configAppearance.qml:1025
+msgid "Single line (all items at once)"
+msgstr "Одна строка (все элементы сразу)"
+
+#: contents/ui/configAppearance.qml:1550
+msgid "Size:"
+msgstr "Размер:"
+
+#: contents/ui/configAppearance.qml:1364
+msgid "Small circle  ⚬"
+msgstr "Маленький круг  ⚬"
+
+#: contents/ui/configAppearance.qml:108 contents/ui/main.qml:352
+msgid "Snow"
+msgstr "Снег"
+
+#: contents/ui/configAppearance.qml:797 contents/ui/DetailsView.qml:126
+msgid "Snow Cover"
+msgstr "Снежный покров"
+
+#: contents/ui/configAppearance.qml:798
+msgid "Snow depth"
+msgstr "Глубина снега"
+
+#: contents/ui/main.qml:356
+msgid "Snow grains"
+msgstr "Снежные зерна"
+
+#: contents/ui/main.qml:366
+msgid "Snow showers"
+msgstr "Снегопады"
+
+#: contents/ui/configAppearance.qml:1360
+msgid "Space"
+msgstr "Пробел"
+
+#: contents/ui/configAppearance.qml:113
+msgid "Storm / Thunderstorm"
+msgstr "Шторм / Гроза"
+
+#: contents/ui/configAppearance.qml:777
+msgid "Sun rise & set times"
+msgstr "Время восхода и заката"
+
+#: contents/ui/configAppearance.qml:2377
+msgid "Sun times mode:"
+msgstr "Режим отображения времени солнца:"
+
+#: contents/ui/configAppearance.qml:2292
+msgid "Sun times options"
+msgstr "Параметры времени солнца"
+
+#: contents/ui/configAppearance.qml:694
+msgid "Sunrise and sunset times"
+msgstr "Время восхода и заката"
+
+#: contents/ui/configAppearance.qml:462
+msgid "Sunrise icon:"
+msgstr "Значок восхода:"
+
+#: contents/ui/configAppearance.qml:436 contents/ui/configAppearance.qml:2394
+msgid "Sunrise only  07:17"
+msgstr "Только восход  07:17"
+
+#: contents/ui/configAppearance.qml:693 contents/ui/configAppearance.qml:776
+#: contents/ui/DetailsView.qml:123
+msgid "Sunrise/Sunset"
+msgstr "Восход/Закат"
+
+#: contents/ui/configAppearance.qml:500
+msgid "Sunset icon:"
+msgstr "Значок заката:"
+
+#: contents/ui/configAppearance.qml:440 contents/ui/configAppearance.qml:2398
+msgid "Sunset only   18:03"
+msgstr "Только закат   18:03"
+
+#: contents/ui/configAppearance.qml:1171
+msgid "Symbolic"
+msgstr "Символьные"
+
+#: contents/ui/configAppearance.qml:1527 contents/ui/configAppearance.qml:1700
+msgid "Symbolic (SVG)"
+msgstr "Символьные (SVG)"
+
+#: contents/ui/configAppearance.qml:686
+msgid "Temperature"
+msgstr "Температура"
+
+#: contents/ui/configAppearance.qml:1142
+msgid "Temperature first"
+msgstr "Сначала температура"
+
+#: contents/ui/configAppearance.qml:1109
+msgid "Temperature only"
+msgstr "Только температура"
+
+#: contents/ui/configAppearance.qml:1956
+msgid "Temperature:"
+msgstr "Температура:"
+
+#: contents/ui/configAppearance.qml:1475
+msgid ""
+"Text will follow the system font and expand to fill the available space."
+msgstr ""
+"Текст будет следовать системному шрифту и расширяться, чтобы заполнить "
+"доступное пространство."
+
+#: contents/ui/configAppearance.qml:218
+msgid ""
+"The condition icon will automatically reflect the current weather using your "
+"KDE system icon theme. No customisation is needed."
+msgstr ""
+"Значок состояния будет автоматически отражать текущую погоду, используя вашу "
+"системную тему значков KDE. Настройка не требуется."
+
+#: contents/ui/main.qml:368
+msgid "Thunderstorm"
+msgstr "Гроза"
+
+#: contents/ui/main.qml:370
+msgid "Thunderstorm with hail"
+msgstr "Гроза с градом"
+
+#: contents/ui/configLocation.qml:692
+msgid "Timezone:"
+msgstr "Часовой пояс:"
+
+#: contents/ui/ForecastView.qml:105
+msgid "Today"
+msgstr "Сегодня"
+
+#: contents/ui/configAppearance.qml:790 contents/ui/DetailsView.qml:125
+msgid "UV Index"
+msgstr "УФ-индекс"
+
+#: contents/ui/configAppearance.qml:791
+msgid "Ultraviolet index"
+msgstr "Индекс ультрафиолета"
+
+#: contents/ui/configLocation.qml:466
+msgid "Unable to get valid position from GeoClue2."
+msgstr "Не удалось получить корректную позицию от GeoClue2."
+
+#: contents/ui/configAppearance.qml:1881
+msgid "Unit preset:"
+msgstr "Предустановка единиц:"
+
+#: contents/ui/configAppearance.qml:1876
+msgid "Units"
+msgstr "Единицы измерения"
+
+#: contents/ui/configAppearance.qml:428 contents/ui/configAppearance.qml:2386
+msgid "Upcoming (next sunrise or sunset)"
+msgstr "Ближайшее (следующий восход или закат)"
+
+#: contents/ui/WeatherService.qml:419
+msgid "Updated %1 (BBC Weather)"
+msgstr "Обновлено %1 (BBC Weather)"
+
+#: contents/ui/WeatherService.qml:222
+msgid "Updated %1 (Open-Meteo)"
+msgstr "Обновлено %1 (Open-Meteo)"
+
+#: contents/ui/WeatherService.qml:308
+msgid "Updated %1 (met.no)"
+msgstr "Обновлено %1 (met.no)"
+
+#: contents/ui/FullView.qml:131
+msgid "Updating…"
+msgstr "Обновление…"
+
+#: contents/ui/configAppearance.qml:1893
+msgid "Use KDE locale settings"
+msgstr "Использовать региональные настройки KDE"
+
+#: contents/ui/configLocation.qml:590
+msgid "Use manual location"
+msgstr "Использовать ручное местоположение"
+
+#: contents/ui/configAppearance.qml:1597
+msgid ""
+"Uses KDE system icons by default. Click the button to customise each item's "
+"icon."
+msgstr ""
+"По умолчанию используются системные значки KDE. Нажмите кнопку, чтобы "
+"настроить значок каждого элемента."
+
+#: contents/ui/configAppearance.qml:1870
+msgid "Values are rounded to whole numbers"
+msgstr "Значения округляются до целых чисел"
+
+#: contents/ui/configAppearance.qml:1870
+msgid "Values show decimal places"
+msgstr "Значения показываются с десятичными знаками"
+
+#: contents/ui/configAppearance.qml:1075
+msgid "Vertical"
+msgstr "Вертикальный"
+
+#: contents/ui/main.qml:240 contents/ui/main.qml:277
+msgctxt "UV index or pollen level"
+msgid "Very High"
+msgstr "Очень высокий"
+
+#: contents/ui/main.qml:476
+msgid "Waning Crescent"
+msgstr "Стареющий месяц"
+
+#: contents/ui/main.qml:472
+msgid "Waning Gibbous"
+msgstr "Убывающая луна"
+
+#: contents/ui/main.qml:464
+msgid "Waxing Crescent"
+msgstr "Растущий месяц"
+
+#: contents/ui/main.qml:468
+msgid "Waxing Gibbous"
+msgstr "Растущая луна"
+
+#: contents/ui/configLocation.qml:516
+msgid "We detected your coordinates: <b>%1°, %2°</b>."
+msgstr "Мы определили ваши координаты: <b>%1°, %2°</b>."
+
+#: contents/ui/configLocation.qml:515
+msgid "We detected your location as: <b>%1</b>."
+msgstr "Мы определили ваше местоположение как: <b>%1</b>."
+
+#: contents/ui/configGeneral.qml:54
+msgid "Weather Provider"
+msgstr "Провайдер погоды"
+
+#: contents/ui/configAppearance.qml:680
+msgid "Weather icon + condition text"
+msgstr "Значок погоды + текст состояния"
+
+#: contents/ui/configAppearance.qml:1159
+msgid "Weather icon style:"
+msgstr "Стиль значка погоды:"
+
+#: contents/ui/configAppearance.qml:988
+msgid "Widget"
+msgstr "Виджет"
+
+#: contents/ui/configAppearance.qml:1686
+msgid "Widget items"
+msgstr "Элементы виджета"
+
+#: contents/ui/configAppearance.qml:1667
+msgid "Widget settings"
+msgstr "Настройки виджета"
+
+#: contents/ui/configAppearance.qml:700 contents/ui/configAppearance.qml:769
+#: contents/ui/DetailsView.qml:122
+msgid "Wind"
+msgstr "Ветер"
+
+#: contents/ui/configAppearance.qml:770
+msgid "Wind speed + direction"
+msgstr "Скорость ветра + направление"
+
+#: contents/ui/configAppearance.qml:701
+msgid "Wind speed and direction"
+msgstr "Скорость и направление ветра"
+
+#: contents/ui/configAppearance.qml:1983
+msgid "Wind speed:"
+msgstr "Скорость ветра:"
+
+#: contents/ui/main.qml:252
+msgid "cm"
+msgstr "см"
+
+#: contents/ui/main.qml:251
+msgid "in"
+msgstr "дюйм"
+
+#: contents/ui/configGeneral.qml:23
+msgid "met.no (free)"
+msgstr "met.no (бесплатно)"
+
+#: contents/ui/configGeneral.qml:186
+msgid "minutes"
+msgstr "минут"
+
+#: contents/ui/configAppearance.qml:1327
+msgid "px"
+msgstr "пикс"
