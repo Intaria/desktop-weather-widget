@@ -7,7 +7,6 @@ import QtQuick.Controls
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasmoid
 
-import "js/weather.js" as W
 import "js/moonphase.js" as Moon
 
 Item {
@@ -18,7 +17,9 @@ Item {
     readonly property bool hasData: weatherRoot && !isNaN(weatherRoot.temperatureC)
 
     // Implicit height based on content (Flickable's contentHeight) or empty label
-    implicitHeight: Math.max(hasData ? detailsScroll.contentHeight : (emptyLabel.implicitHeight + 40), 50)
+    // While loading, reserve the card-grid height (it is stable for a given
+    // card set) so the popup doesn't jump when the data arrives
+    implicitHeight: Math.max(hasData ? detailsScroll.contentHeight : 236, 50)
 
     // Font for weather icons
     FontLoader {
@@ -60,12 +61,9 @@ Item {
     // ── Lookup tables ─────────────────────────────────────────────────────
     function wiGlyph(id) {
         return ({
-                feelslike: "\uF055",
                 humidity: "\uF07A",
                 pressure: "\uF079",
                 wind: "\uF050",
-                suntimes: "\uF051",
-                moonphase: "\uF0D0",
                 uvindex: "\uF072",
                 snowcover: "\uF076",
                 pollen: "\uF082",
@@ -74,12 +72,9 @@ Item {
     }
     function wiFile(id) {
         return ({
-                feelslike: "wi-thermometer.svg",
                 humidity: "wi-humidity.svg",
                 pressure: "wi-barometer.svg",
                 wind: "wi-strong-wind.svg",
-                suntimes: "wi-sunrise.svg",
-                moonphase: "wi-wi-moon-alt-full.svg",
                 uvindex: "wi-hot.svg",
                 snowcover: "wi-snowflake-cold.svg",
                 pollen: "wi-sandstorm.svg",
@@ -88,12 +83,9 @@ Item {
     }
     function kdeIcon(id) {
         return ({
-                feelslike: "thermometer",
                 humidity: "weather-humidity",
                 pressure: "weather-pressure",
                 wind: "weather-windy",
-                suntimes: "weather-sunrise",
-                moonphase: "weather-clear-night",
                 uvindex: "weather-clear",
                 snowcover: "weather-snow-day",
                 pollen: "weather-fog",
@@ -102,12 +94,9 @@ Item {
     }
     function accentFor(id) {
         return ({
-                feelslike: root.accentWarm,
                 humidity: root.accentBlue,
                 pressure: root.accentTeal,
                 wind: root.accentBlue,
-                suntimes: root.accentGold,
-                moonphase: root.accentViolet,
                 uvindex: root.accentOrange,
                 snowcover: root.accentBlue,
                 pollen: root.accentGold,
@@ -116,12 +105,9 @@ Item {
     }
     function labelFor(id) {
         return ({
-                feelslike: i18n("Feels Like"),
                 humidity: i18n("Humidity"),
                 pressure: i18n("Pressure"),
                 wind: i18n("Wind"),
-                suntimes: i18n("Sunrise/Sunset"),
-                moonphase: i18n("Moon Phase"),
                 uvindex: i18n("UV Index"),
                 snowcover: i18n("Snow Cover"),
                 pollen: i18n("Pollen"),
@@ -132,8 +118,6 @@ Item {
         if (!weatherRoot)
             return "--";
         switch (id) {
-        case "feelslike":
-            return weatherRoot.tempValue(weatherRoot.apparentC);
         case "humidity":
             return isNaN(weatherRoot.humidityPercent) ? "--" : Math.round(weatherRoot.humidityPercent) + "%";
         case "pressure":
@@ -146,44 +130,34 @@ Item {
             return weatherRoot.pollenText();
         case "condition":
             return weatherRoot.weatherCodeToText(weatherRoot.weatherCode, weatherRoot.isNightTime());
-        case "wind":
-            // Wind is handled specially in the card
-            return "";
-        case "suntimes":
-            // Handled in expanded card
-            return "";
-        case "moonphase":
-            // Handled in expanded card
-            return "";
         default:
             return "";
         }
     }
 
+    // Detail IDs the widget still supports — unknown/retired tokens in a
+    // stored order (e.g. "feelslike") are ignored
+    readonly property var knownDetailIds: ["humidity", "pressure", "wind", "uvindex", "snowcover", "pollen", "moonphase", "suntimes", "condition"]
+
     // List of detail IDs in configured order
-    property var detailIds: (Plasmoid.configuration.widgetDetailsOrder || "feelslike;humidity;pressure;wind;suntimes;moonphase").split(";").map(s => s.trim()).filter(s => s.length > 0)
+    property var detailIds: (Plasmoid.configuration.widgetDetailsOrder || "humidity;pressure;wind;uvindex;snowcover;pollen;suntimes;moonphase").split(";").map(s => s.trim()).filter(s => root.knownDetailIds.indexOf(s) !== -1)
 
     // Build rows: each row is an array of 1 or 2 IDs
     function buildRows() {
-        var order = (Plasmoid.configuration.widgetDetailsOrder || "feelslike;humidity;pressure;wind;suntimes;moonphase").split(";").map(function (s) {
-            return s.trim();
-        }).filter(function (s) {
-            return s.length > 0;
-        });
         var rows = [];
         var i = 0;
         if (root.isList) {
-            while (i < detailIds.length) {
-                rows.push([detailIds[i]]);
+            while (i < root.detailIds.length) {
+                rows.push([root.detailIds[i]]);
                 i++;
             }
         } else {
-            while (i < detailIds.length) {
-                if (i + 1 < detailIds.length) {
-                    rows.push([detailIds[i], detailIds[i + 1]]);
+            while (i < root.detailIds.length) {
+                if (i + 1 < root.detailIds.length) {
+                    rows.push([root.detailIds[i], root.detailIds[i + 1]]);
                     i += 2;
                 } else {
-                    rows.push([detailIds[i]]);
+                    rows.push([root.detailIds[i]]);
                     i++;
                 }
             }
@@ -241,10 +215,11 @@ Item {
                             id: card
                             required property string modelData   // the detail ID
 
-                            // Card height
-                            readonly property bool isExpandedCard: card.modelData === "suntimes" || card.modelData === "moonphase"
-                            readonly property int autoHeight: isExpandedCard ? 80 : 52
+                            // Cards with a custom body hide the standard label row
+                            readonly property bool isCustomCard: card.modelData === "suntimes" || card.modelData === "moonphase"
+                            readonly property int autoHeight: 52
                             Layout.fillWidth: true
+                            Layout.fillHeight: true
                             Layout.preferredHeight: Plasmoid.configuration.widgetCardsHeightAuto ? autoHeight : Plasmoid.configuration.widgetCardsHeight
                             radius: root.isList ? 6 : 10
                             color: root.cardBg
@@ -259,7 +234,7 @@ Item {
                                     rightMargin: 10
                                 }
                                 spacing: 8
-                                visible: !card.isExpandedCard && card.modelData !== "wind"
+                                visible: !card.isCustomCard && card.modelData !== "wind"
 
                                 // Icon
                                 Text {
@@ -357,247 +332,133 @@ Item {
                                 Item {
                                     Layout.fillWidth: true
                                 }
-                                // Speed and arrow
+                                // Speed
+                                Label {
+                                    text: weatherRoot ? weatherRoot.windValue(weatherRoot.windKmh) : "--"
+                                    color: root.valueColor
+                                    font: weatherRoot ? weatherRoot.wf(13, true) : Qt.font({
+                                        bold: true
+                                    })
+                                    Layout.alignment: Qt.AlignVCenter
+                                }
+                            } // RowLayout (standard)
+
+                            // ── Suntimes: sunrise left | sunset right, no title ──
+                            Item {
+                                anchors.fill: parent
+                                visible: card.modelData === "suntimes"
+
                                 RowLayout {
-                                    visible: card.modelData === "wind"
-                                    spacing: 6
+                                    anchors {
+                                        left: parent.left
+                                        right: parent.right
+                                        verticalCenter: parent.verticalCenter
+                                        leftMargin: 10
+                                        rightMargin: 10
+                                    }
+                                    spacing: 8
+
+                                    // Sunrise icon (wi-font)
+                                    Text {
+                                        visible: root.iconTheme === "wi-font" && wiFont.status === FontLoader.Ready
+                                        text: "\uF051"
+                                        font.family: wiFont.font.family
+                                        font.pixelSize: root.iconSize
+                                        color: root.accentGold
+                                        Layout.alignment: Qt.AlignVCenter
+                                    }
+                                    Kirigami.Icon {
+                                        visible: root.iconTheme !== "wi-font"
+                                        source: root.iconTheme === "kde" ? "weather-sunrise" : root.svgIconUrl("wi-sunrise.svg")
+                                        isMask: root.iconTheme === "symbolic"
+                                        color: root.iconTheme === "symbolic" ? Kirigami.Theme.textColor : "transparent"
+                                        implicitWidth: root.iconSize
+                                        implicitHeight: root.iconSize
+                                        Layout.alignment: Qt.AlignVCenter
+                                    }
                                     Label {
-                                        text: weatherRoot ? weatherRoot.windValue(weatherRoot.windKmh) : "--"
-                                        color: root.valueColor
+                                        text: weatherRoot ? weatherRoot.formatTimeForDisplay(weatherRoot.sunriseTimeText) : "--"
+                                        color: root.accentGold
                                         font: weatherRoot ? weatherRoot.wf(13, true) : Qt.font({
                                             bold: true
                                         })
                                         Layout.alignment: Qt.AlignVCenter
                                     }
+
+                                    Item {
+                                        Layout.fillWidth: true
+                                    }
+
+                                    // Sunset icon (wi-font)
                                     Text {
-                                        visible: weatherRoot && !isNaN(weatherRoot.windDirection)
-                                        text: W.windDirectionGlyph(weatherRoot.windDirection)
-                                        font.family: wiFont.status === FontLoader.Ready ? wiFont.font.family : ""
+                                        visible: root.iconTheme === "wi-font" && wiFont.status === FontLoader.Ready
+                                        text: "\uF052"
+                                        font.family: wiFont.font.family
                                         font.pixelSize: root.iconSize
-                                        color: Kirigami.Theme.textColor
+                                        color: root.accentOrange
                                         Layout.alignment: Qt.AlignVCenter
                                     }
-                                }
-                            } // RowLayout (standard)
-
-                            // ═══════════════════════════════════════════════════
-                            // Suntimes: [icon  Sunrise/Sunset] / [↑ time  |  ↓ time]
-                            // ═══════════════════════════════════════════════════
-                            Item {
-                                anchors.fill: parent
-                                visible: card.modelData === "suntimes"
-                                Column {
-                                    anchors.centerIn: parent
-                                    width: parent.width - 20
-                                    spacing: 4  // reduced from 4 to bring rows closer
-
-                                    // Row 1: prefix icon + dim label
-                                    RowLayout {
-                                        width: parent.width
-                                        spacing: 5
-
-                                        Text {
-                                            visible: root.iconTheme === "wi-font" && wiFont.status === FontLoader.Ready
-                                            text: "\uF051"
-                                            font.family: wiFont.font.family
-                                            font.pixelSize: root.iconSize
-                                            color: root.accentGold
-                                            Layout.alignment: Qt.AlignVCenter
-                                        }
-                                        Kirigami.Icon {
-                                            visible: root.iconTheme !== "wi-font"
-                                            source: root.iconTheme === "kde" ? "weather-sunrise" : root.svgIconUrl("wi-sunrise.svg")
-                                            isMask: root.iconTheme === "symbolic"
-                                            color: root.iconTheme === "symbolic" ? Kirigami.Theme.textColor : "transparent"
-                                            implicitWidth: root.iconSize
-                                            implicitHeight: root.iconSize
-                                            Layout.alignment: Qt.AlignVCenter
-                                        }
-                                        Label {
-                                            text: root.labelFor("suntimes")
-                                            color: Kirigami.Theme.textColor
-                                            opacity: 0.55
-                                            font: weatherRoot ? weatherRoot.wf(10, false) : Qt.font({})
-                                            elide: Text.ElideRight
-                                            Layout.fillWidth: true
-                                            Layout.alignment: Qt.AlignVCenter
-                                        }
+                                    Kirigami.Icon {
+                                        visible: root.iconTheme !== "wi-font"
+                                        source: root.iconTheme === "kde" ? "weather-sunset" : root.svgIconUrl("wi-sunset.svg")
+                                        isMask: root.iconTheme === "symbolic"
+                                        color: root.iconTheme === "symbolic" ? Kirigami.Theme.textColor : "transparent"
+                                        implicitWidth: root.iconSize
+                                        implicitHeight: root.iconSize
+                                        Layout.alignment: Qt.AlignVCenter
                                     }
-
-                                    // Row 2: sunrise  |  sunset
-                                    RowLayout {
-                                        width: parent.width
-                                        spacing: 10   // small gap between items (adjust as desired)
-
-                                        // Sunrise icon (wi‑font)
-                                        Text {
-                                            visible: wiFont.status === FontLoader.Ready
-                                            text: "\uF051"
-                                            font.family: wiFont.font.family
-                                            font.pixelSize: Math.round(root.iconSize * 0.7)
-                                            color: root.accentGold
-                                            Layout.alignment: Qt.AlignVCenter
-                                            Layout.leftMargin: 2   // tiny left margin from card edge
-                                        }
-                                        // Fallback sunrise icon (SVG) – scaled
-                                        Kirigami.Icon {
-                                            visible: wiFont.status !== FontLoader.Ready
-                                            source: root.iconTheme === "kde" ? "weather-sunrise" : root.svgIconUrl("wi-sunrise.svg")
-                                            isMask: root.iconTheme === "symbolic"
-                                            color: root.iconTheme === "symbolic" ? Kirigami.Theme.textColor : "transparent"
-                                            implicitWidth: Math.round(root.iconSize * 0.7)   // ✅ match scaled size
-                                            implicitHeight: Math.round(root.iconSize * 0.7)
-                                            Layout.alignment: Qt.AlignVCenter
-                                            Layout.leftMargin: 2
-                                        }
-
-                                        // Sunrise time
-                                        Label {
-                                            text: weatherRoot ? weatherRoot.formatTimeForDisplay(weatherRoot.sunriseTimeText) : "--"
-                                            color: root.accentGold
-                                            font: weatherRoot ? weatherRoot.wf(13, true) : Qt.font({
-                                                bold: true
-                                            })
-                                            Layout.alignment: Qt.AlignVCenter
-                                        }
-
-                                        // Separator between sunrise and sunset
-                                        Rectangle {
-                                            width: 1
-                                            height: root.iconSize
-                                            color: Kirigami.Theme.textColor
-                                            opacity: 0.25
-                                            Layout.alignment: Qt.AlignVCenter
-                                            Layout.leftMargin: 10
-                                            Layout.rightMargin: 10
-                                        }
-
-                                        // Sunset icon (wi‑font)
-                                        Text {
-                                            visible: wiFont.status === FontLoader.Ready
-                                            text: "\uF052"
-                                            font.family: wiFont.font.family
-                                            font.pixelSize: Math.round(root.iconSize * 0.7)
-                                            color: root.accentOrange
-                                            Layout.alignment: Qt.AlignVCenter          // ✅ added
-                                        }
-                                        // Fallback sunset icon (SVG) – scaled
-                                        Kirigami.Icon {
-                                            visible: wiFont.status !== FontLoader.Ready
-                                            source: root.iconTheme === "kde" ? "weather-sunset" : root.svgIconUrl("wi-sunset.svg")
-                                            isMask: root.iconTheme === "symbolic"
-                                            color: root.iconTheme === "symbolic" ? Kirigami.Theme.textColor : "transparent"
-                                            implicitWidth: Math.round(root.iconSize * 0.7)   // ✅ match scaled size
-                                            implicitHeight: Math.round(root.iconSize * 0.7)
-                                            Layout.alignment: Qt.AlignVCenter          // ✅ added
-                                        }
-
-                                        // Sunset time
-                                        Label {
-                                            text: weatherRoot ? weatherRoot.formatTimeForDisplay(weatherRoot.sunsetTimeText) : "--"
-                                            color: root.accentOrange
-                                            font: weatherRoot ? weatherRoot.wf(13, true) : Qt.font({
-                                                bold: true
-                                            })
-                                            Layout.alignment: Qt.AlignVCenter
-                                        }
-                                        // Absorb leftover space so items stay packed left
-                                        Item {
-                                            Layout.fillWidth: true
-                                        }
+                                    Label {
+                                        text: weatherRoot ? weatherRoot.formatTimeForDisplay(weatherRoot.sunsetTimeText) : "--"
+                                        color: root.accentOrange
+                                        font: weatherRoot ? weatherRoot.wf(13, true) : Qt.font({
+                                            bold: true
+                                        })
+                                        Layout.alignment: Qt.AlignVCenter
                                     }
                                 }
                             } // Item (suntimes)
 
-                            // ═══════════════════════════════════════════════════
-                            // Moon Phase: [icon  Moon Phase] / [glyph  phase name]
-                            // ═══════════════════════════════════════════════════
+                            // ── Moon phase: icon + phase name, no title ──
                             Item {
                                 anchors.fill: parent
                                 visible: card.modelData === "moonphase"
-                                Column {
-                                    anchors.centerIn: parent
-                                    width: parent.width - 20          // consistent 10px padding on each side
-                                    spacing: 2                        // small gap between the two rows
 
-                                    // Row 1: prefix icon + dim label
-                                    RowLayout {
-                                        width: parent.width
-                                        spacing: 5
-
-                                        Text {
-                                            visible: root.iconTheme === "wi-font" && wiFont.status === FontLoader.Ready
-                                            text: "\uF0D0"            // moon phase glyph (header)
-                                            font.family: wiFont.font.family
-                                            font.pixelSize: root.iconSize
-                                            color: root.accentViolet
-                                            Layout.alignment: Qt.AlignVCenter
-                                            Layout.leftMargin: 7
-                                        }
-                                        Kirigami.Icon {
-                                            visible: root.iconTheme !== "wi-font"
-                                            source: root.iconTheme === "kde" ? "weather-clear-night" : root.svgIconUrl("wi-moon-alt-waxing-gibbous-2.svg")
-                                            isMask: root.iconTheme === "symbolic"
-                                            color: root.iconTheme === "symbolic" ? Kirigami.Theme.textColor : "transparent"
-                                            implicitWidth: Math.round(root.iconSize * 0.7)
-                                            implicitHeight: Math.round(root.iconSize * 0.7)
-                                            Layout.alignment: Qt.AlignVCenter
-                                            Layout.leftMargin: 7
-                                        }
-                                        Label {
-                                            text: root.labelFor("moonphase")
-                                            color: Kirigami.Theme.textColor
-                                            opacity: 0.55
-                                            font: weatherRoot ? weatherRoot.wf(10, false) : Qt.font({})
-                                            elide: Text.ElideRight
-                                            Layout.fillWidth: true
-                                            Layout.alignment: Qt.AlignVCenter
-                                            Layout.leftMargin: 7
-                                        }
+                                RowLayout {
+                                    anchors {
+                                        left: parent.left
+                                        right: parent.right
+                                        verticalCenter: parent.verticalCenter
+                                        leftMargin: 10
+                                        rightMargin: 10
                                     }
+                                    spacing: 8
 
-                                    // Row 2: moon phase icon + phase name (like sunrise/sunset row)
-                                    RowLayout {
-                                        width: parent.width
-                                        spacing: 4
-
-                                        // Moon phase icon – smaller (70% of base icon size)
-                                        Text {
-                                            visible: wiFont.status === FontLoader.Ready
-                                            text: Moon.moonPhaseFontIcon()
-                                            font.family: wiFont.font.family
-                                            font.pixelSize: Math.round(root.iconSize * 0.7)
-                                            color: root.accentViolet
-                                            Layout.alignment: Qt.AlignVCenter
-                                            Layout.leftMargin: 10  // left margin from card edge
-                                            Layout.topMargin: 5
-                                        }
-                                        // Fallback SVG icon (when font not ready)
-                                        Kirigami.Icon {
-                                            visible: wiFont.status !== FontLoader.Ready
-                                            source: weatherRoot ? weatherRoot.moonPhaseSvgUrl() : "weather-clear-night"
-                                            isMask: true
-                                            color: root.accentViolet
-                                            implicitWidth: Math.round(root.iconSize * 0.7)
-                                            implicitHeight: Math.round(root.iconSize * 0.7)
-                                            Layout.alignment: Qt.AlignVCenter
-                                            Layout.leftMargin: 10
-                                            Layout.topMargin: 5
-                                        }
-
-                                        // Moon phase name label (takes remaining width)
-                                        Label {
-                                            text: weatherRoot ? weatherRoot.moonPhaseLabel() : "--"
-                                            color: root.accentViolet
-                                            font: weatherRoot ? weatherRoot.wf(13, true) : Qt.font({
-                                                bold: true
-                                            })
-                                            elide: Text.ElideRight
-                                            Layout.fillWidth: true
-                                            Layout.alignment: Qt.AlignVCenter
-                                            Layout.leftMargin: 10    // optional left margin
-                                            Layout.topMargin: 5
-                                        }
+                                    Text {
+                                        visible: root.iconTheme === "wi-font" && wiFont.status === FontLoader.Ready
+                                        text: Moon.moonPhaseFontIcon()
+                                        font.family: wiFont.font.family
+                                        font.pixelSize: root.iconSize
+                                        color: root.accentViolet
+                                        Layout.alignment: Qt.AlignVCenter
+                                    }
+                                    Kirigami.Icon {
+                                        visible: root.iconTheme !== "wi-font"
+                                        source: root.iconTheme === "kde" ? "weather-clear-night" : root.svgIconUrl("wi-" + Moon.moonPhaseSvgStem() + ".svg")
+                                        isMask: root.iconTheme === "symbolic"
+                                        color: root.iconTheme === "symbolic" ? Kirigami.Theme.textColor : "transparent"
+                                        implicitWidth: root.iconSize
+                                        implicitHeight: root.iconSize
+                                        Layout.alignment: Qt.AlignVCenter
+                                    }
+                                    Label {
+                                        text: weatherRoot ? weatherRoot.moonPhaseLabel() : "--"
+                                        color: root.accentViolet
+                                        font: weatherRoot ? weatherRoot.wf(13, true) : Qt.font({
+                                            bold: true
+                                        })
+                                        elide: Text.ElideRight
+                                        Layout.fillWidth: true
+                                        Layout.alignment: Qt.AlignVCenter
                                     }
                                 }
                             } // Item (moonphase)

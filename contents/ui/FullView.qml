@@ -16,15 +16,32 @@ Rectangle {
 
     // Layout.preferred* is what Plasma reads to size the panel popup window.
     // width/height are used when the widget sits on the desktop.
-    // 600 px tall: 252 px fixed chrome + 336 px for 4 card-rows (78+8 each).
+    // The height follows the content and is capped by the available screen
+    // area — the tab views scroll only when the content does not fit.
+    readonly property int desiredHeight: (weatherRoot && weatherRoot.hasSelectedTown) ? Math.min(mainContent.implicitHeight + 22, maxHeight) : 280
+    // Push the content height to the root: popups read
+    // PlasmoidItem.implicitHeight and the root cannot bind to a lazily
+    // instantiated representation
+    function reportHeight() {
+        if (weatherRoot && weatherRoot.fullHeight !== desiredHeight)
+            weatherRoot.fullHeight = desiredHeight;
+    }
+    Component.onCompleted: reportHeight()
+    onDesiredHeightChanged: reportHeight()
+
     Layout.preferredWidth: 540
-    Layout.preferredHeight: 550
+    Layout.preferredHeight: desiredHeight
+    // The popup restores a saved size from config and then ignores the
+    // preferred/implicit hints; min = max = content makes it follow the
+    // content in every session regardless
+    Layout.minimumHeight: desiredHeight
+    Layout.maximumHeight: desiredHeight
     width: 540
-    height: 550
+    height: desiredHeight
     clip: true
 
-    // Maximum height: 90% of screen height, but no more than 40 grid units
-    readonly property int maxHeight: Math.min(Screen.desktopAvailableHeight * 0.9, Kirigami.Units.gridUnit * 40)
+    // The popup may grow up to the full available screen height
+    readonly property int maxHeight: Screen.desktopAvailableHeight - 24
 
     // Always transparent — Plasma draws the background via backgroundHints
     // (DefaultBackground | ConfigurableBackground set in main.qml).
@@ -32,17 +49,6 @@ Rectangle {
     // popup dialog shell provides its own background.  The user can toggle
     // the background on/off with the button that appears in desktop edit mode.
     color: "transparent"
-
-    // Reset to the configured default tab every time the popup opens
-    property int activeTab: Plasmoid.configuration.widgetDefaultTab === "forecast" ? 1 : 0
-
-    Connections {
-        target: Plasmoid
-        function onExpandedChanged() {
-            if (Plasmoid.expanded)
-                fullView.activeTab = Plasmoid.configuration.widgetDefaultTab === "forecast" ? 1 : 0;
-        }
-    }
 
     // ── No-location placeholder ───────────────────────────────────────────
     ColumnLayout {
@@ -104,7 +110,7 @@ Rectangle {
 
             Label {
                 Layout.fillWidth: true
-                text: Plasmoid.configuration.locationName || ""
+                text: (Plasmoid.configuration.locationName || "").split(",")[0].trim()
                 // #2
                 color: Kirigami.Theme.textColor
                 opacity: 0.65
@@ -154,58 +160,61 @@ Rectangle {
             Layout.preferredHeight: 8
         }
 
-        // ── Hero: three-column layout ─────────────────────────────────
-        //   LEFT  — current temperature stack
-        //   CENTRE— condition icon 120 px centred  (#6)
-        //   RIGHT — today's High / Low             (#7)
+        // ── Hero: icon + temperature on one line, condition / feels-like
+        //    below; today's High / Low stays on the right
         Item {
+            id: hero
             Layout.fillWidth: true
-            Layout.preferredHeight: 120
+            Layout.preferredHeight: heroColumn.implicitHeight
 
-            // LEFT — temp + condition + feels-like
             ColumnLayout {
+                id: heroColumn
                 anchors {
                     left: parent.left
-                    verticalCenter: parent.verticalCenter
+                    top: parent.top
                 }
-                spacing: 1
-                width: 130
+                spacing: 2
+
+                RowLayout {
+                    spacing: 10
+
+                    Kirigami.Icon {
+                        source: weatherRoot ? W.weatherCodeToIcon(weatherRoot.weatherCode, weatherRoot.isNightTime()) : "weather-none-available"
+                        implicitWidth: 120
+                        implicitHeight: 120
+                        smooth: true
+                        Layout.alignment: Qt.AlignVCenter
+                    }
+
+                    Label {
+                        text: weatherRoot ? weatherRoot.tempValue(weatherRoot.temperatureC) : "--"
+                        color: Kirigami.Theme.textColor
+                        font {
+                            pixelSize: Math.round(Kirigami.Units.gridUnit * 3.6)
+                            bold: true
+                        }
+                        minimumPixelSize: 26
+                        fontSizeMode: Text.HorizontalFit
+                        Layout.maximumWidth: 130
+                        Layout.alignment: Qt.AlignVCenter
+                    }
+                }
 
                 Label {
-                    text: weatherRoot ? weatherRoot.tempValue(weatherRoot.temperatureC) : "--"
-                    // #2
-                    color: Kirigami.Theme.textColor
-                    font {
-                        pixelSize: Math.round(Kirigami.Units.gridUnit * 3.6)
-                        bold: true
+                    text: {
+                        if (!weatherRoot)
+                            return "";
+                        var cond = weatherRoot.weatherCodeToText(weatherRoot.weatherCode, weatherRoot.isNightTime());
+                        if (isNaN(weatherRoot.apparentC))
+                            return cond;
+                        return i18n("%1 / Feels like %2", cond, weatherRoot.tempValue(weatherRoot.apparentC));
                     }
-                    minimumPixelSize: 26
-                    fontSizeMode: Text.HorizontalFit
-                    Layout.maximumWidth: 130
-                }
-                Label {
-                    text: weatherRoot ? weatherRoot.weatherCodeToText(weatherRoot.weatherCode, weatherRoot.isNightTime()) : ""
                     color: Kirigami.Theme.textColor
                     opacity: 0.6
-                    font: weatherRoot ? weatherRoot.wf(13, false) : Qt.font({})
+                    font: weatherRoot ? weatherRoot.wf(12, false) : Qt.font({})
                     wrapMode: Text.WordWrap
-                    Layout.maximumWidth: 130
+                    Layout.maximumWidth: 320
                 }
-                Label {
-                    text: weatherRoot ? i18n("Feels like: %1", weatherRoot.tempValue(weatherRoot.apparentC)) : ""
-                    color: Kirigami.Theme.textColor
-                    opacity: 0.38
-                    font: weatherRoot ? weatherRoot.wf(10, false) : Qt.font({})
-                }
-            }
-
-            // CENTRE — condition icon enlarged to 120 px (#6)
-            Kirigami.Icon {
-                anchors.centerIn: parent
-                source: weatherRoot ? W.weatherCodeToIcon(weatherRoot.weatherCode, weatherRoot.isNightTime()) : "weather-none-available"
-                width: 120
-                height: 120
-                smooth: true
             }
 
             // RIGHT — today's High / Low (#7)
@@ -230,7 +239,7 @@ Rectangle {
                     Label {
                         Layout.alignment: Qt.AlignHCenter
                         text: (weatherRoot && weatherRoot.dailyData && weatherRoot.dailyData.length > 0) ? weatherRoot.tempValue(weatherRoot.dailyData[0].maxC) : "--"
-                        color: "#ff6e40"
+                        color: weatherRoot ? weatherRoot.tempColor((weatherRoot.dailyData[0] || {}).maxC) : Kirigami.Theme.textColor
                         font: weatherRoot ? weatherRoot.wf(15, true) : Qt.font({
                             bold: true
                         })
@@ -251,7 +260,7 @@ Rectangle {
                     Label {
                         Layout.alignment: Qt.AlignHCenter
                         text: (weatherRoot && weatherRoot.dailyData && weatherRoot.dailyData.length > 0) ? weatherRoot.tempValue(weatherRoot.dailyData[0].minC) : "--"
-                        color: "#42a5f5"
+                        color: weatherRoot ? weatherRoot.tempColor((weatherRoot.dailyData[0] || {}).minC) : Kirigami.Theme.textColor
                         font: weatherRoot ? weatherRoot.wf(15, true) : Qt.font({
                             bold: true
                         })
@@ -287,7 +296,7 @@ Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         radius: 14
-                        readonly property bool isActive: fullView.activeTab === index
+                        readonly property bool isActive: weatherRoot.activeTab === index
                         color: isActive ? Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.17) : "transparent"
                         Behavior on color {
                             ColorAnimation {
@@ -312,7 +321,7 @@ Rectangle {
                         MouseArea {
                             anchors.fill: parent
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: fullView.activeTab = index
+                            onClicked: weatherRoot.activeTab = index
                         }
                     }
                 }
@@ -327,9 +336,8 @@ Rectangle {
         StackLayout {
             id: tabContent
             Layout.fillWidth: true
-            currentIndex: fullView.activeTab
-            // Explicitly follow the current child's implicitHeight
-            implicitHeight: currentItem ? currentItem.implicitHeight : 0
+            currentIndex: weatherRoot.activeTab
+            implicitHeight: currentIndex === 1 ? forecastView.implicitHeight : detailsView.implicitHeight
 
             DetailsView {
                 id: detailsView
@@ -341,20 +349,5 @@ Rectangle {
             }
         }
 
-        // ── Footer: "Updated HH:mm (Provider)" ───────────────────────
-        Item {
-            Layout.preferredHeight: 6
-        }
-        Label {
-            Layout.fillWidth: true
-            visible: Plasmoid.configuration.showUpdateText !== false && weatherRoot && !weatherRoot.loading && (weatherRoot.updateText || "").length > 0
-            text: weatherRoot ? weatherRoot.updateText : ""
-            // #2
-            color: Kirigami.Theme.textColor
-            opacity: 0.32
-            font: weatherRoot ? weatherRoot.wf(9, false) : Qt.font({})
-            horizontalAlignment: Text.AlignHCenter
-            elide: Text.ElideRight
-        }
     }
 }

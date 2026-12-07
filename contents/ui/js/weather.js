@@ -254,28 +254,28 @@ function formatTemp(celsius, unit, round) {
 }
 
 /**
- * Formats a wind speed value.
+ * Formats a wind speed value (unit label is appended by the caller so that it can be localized).
  * @param {number} kmh   Speed in km/h
  * @param {string} unit  "kmh" | "mph" | "ms" | "kn"
  */
 function formatWind(kmh, unit) {
     if (isNaN(kmh) || kmh === null || kmh === undefined) return "--";
-    if (unit === "mph") return (kmh * 0.621371).toFixed(1) + " mph";
-    if (unit === "ms")  return (kmh / 3.6).toFixed(1) + " m/s";
-    if (unit === "kn")  return (kmh * 0.539957).toFixed(1) + " kn";
-    return Math.round(kmh) + " km/h";
+    if (unit === "mph") return (kmh * 0.621371).toFixed(1);
+    if (unit === "ms")  return (kmh / 3.6).toFixed(1);
+    if (unit === "kn")  return (kmh * 0.539957).toFixed(1);
+    return String(Math.round(kmh));
 }
 
 /**
- * Formats a pressure value.
+ * Formats a pressure value (unit label is appended by the caller so that it can be localized).
  * @param {number} hpa   Pressure in hPa
  * @param {string} unit  "hPa" | "mmHg" | "inHg"
  */
 function formatPressure(hpa, unit) {
     if (isNaN(hpa) || hpa === null || hpa === undefined) return "--";
-    if (unit === "mmHg") return (hpa * 0.750062).toFixed(0) + " mmHg";
-    if (unit === "inHg") return (hpa * 0.02953).toFixed(2) + " inHg";
-    return Math.round(hpa) + " hPa";
+    if (unit === "mmHg") return (hpa * 0.750062).toFixed(0);
+    if (unit === "inHg") return (hpa * 0.02953).toFixed(2);
+    return String(Math.round(hpa));
 }
 
 /**

@@ -566,15 +566,13 @@ KCM.AbstractKCM {
     property string cfg_forecastLayout: "rows"
     property int cfg_forecastDays: 5
     property bool cfg_roundValues: true
-    property bool cfg_showUpdateText: true
     // Issue #7: widgetDetailsOrder replaces individual booleans
-    property string cfg_widgetDetailsOrder: "feelslike;humidity;pressure;wind;moonphase;suntimes"
+    property string cfg_widgetDetailsOrder: "humidity;pressure;wind;uvindex;snowcover;pollen;suntimes;moonphase"
     property string cfg_widgetDetailsLayout: "cards2"  // "cards2" | "list"
     property int cfg_widgetIconSize: 16
     property string cfg_widgetIconTheme: "symbolic"   // "kde" | "wi-font" | "flat-color" | "symbolic"
     property int cfg_widgetWidth: 0       // 0 = default 540 px
     property int cfg_widgetHeight: 0       // 0 = default 500 px
-    property bool cfg_widgetShowFeelsLike: true
     property bool cfg_widgetShowHumidity: true
     property bool cfg_widgetShowPressure: true
     property bool cfg_widgetShowWind: true
@@ -743,13 +741,6 @@ KCM.AbstractKCM {
     // Widget details item definitions (Issue #7)
     // Widget details item definitions — with wi-font icons matching Panel items
     readonly property var allDetailsDefs: [
-        {
-            itemId: "feelslike",
-            label: i18n("Feels Like"),
-            description: i18n("Apparent temperature"),
-            wiChar: "\uF055",
-            iconFallback: "thermometer"
-        },
         {
             itemId: "humidity",
             label: i18n("Humidity"),
@@ -942,7 +933,6 @@ KCM.AbstractKCM {
         }
         cfg_widgetDetailsOrder = ids.join(";");
         // Sync legacy booleans
-        cfg_widgetShowFeelsLike = ids.indexOf("feelslike") >= 0;
         cfg_widgetShowHumidity = ids.indexOf("humidity") >= 0;
         cfg_widgetShowPressure = ids.indexOf("pressure") >= 0;
         cfg_widgetShowWind = ids.indexOf("wind") >= 0;
@@ -1674,13 +1664,6 @@ KCM.AbstractKCM {
                         value: root.cfg_forecastDays
                         onValueModified: root.cfg_forecastDays = value
                     }
-                    CheckBox {
-                        Kirigami.FormData.label: i18n("Footer:")
-                        text: i18n("Show update time and provider")
-                        checked: root.cfg_showUpdateText
-                        onToggled: root.cfg_showUpdateText = checked
-                    }
-
                     // ── Widget items ──────────────────────────────────────
                     Kirigami.Separator {
                         Kirigami.FormData.label: i18n("Widget items")
@@ -2660,8 +2643,6 @@ KCM.AbstractKCM {
                                                     return "";
                                                 var b = Qt.resolvedUrl("../icons/" + th + "/16/wi-");
                                                 var id = model.itemId;
-                                                if (id === "feelslike")
-                                                    return b + "thermometer.svg";
                                                 if (id === "humidity")
                                                     return b + "humidity.svg";
                                                 if (id === "pressure")

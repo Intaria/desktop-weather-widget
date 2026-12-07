@@ -26,11 +26,19 @@ PlasmoidItem {
     id: root
 
     implicitWidth: 540
-    implicitHeight: 550
+    // Popups size themselves by PlasmoidItem.implicitHeight; FullView pushes
+    // the content height here (representations are instantiated lazily, so
+    // the root cannot bind to them directly)
+    property int fullHeight: 550
+    implicitHeight: fullHeight
     switchWidth: 200
     switchHeight: 100
 
     preferredRepresentation: fullRepresentation
+
+    // Last opened settings tab of the widget (persists across popup
+    // collapse/expand while the applet lives)
+    property int activeTab: 0
 
     // ══════════════════════════════════════════════════════════════════════
     // Weather data model
@@ -52,7 +60,6 @@ PlasmoidItem {
     property int isDay: -1   // -1=unknown, 0=night, 1=day (populated by API when available)
     property var dailyData: []
     property var hourlyData: []
-    property string updateText: ""
 
     // hasSelectedTown is true when we have a named location OR when auto-detect
     // mode has already acquired non-zero GPS coordinates (so weather can load
@@ -72,17 +79,7 @@ PlasmoidItem {
 
     fullRepresentation: FullView {
         weatherRoot: root
-        // ── Minimum popup size ───────────────────────────────────────────
-        // Plasma reads Layout.minimumWidth/Height from the fullRepresentation
-        // item — NOT from PlasmoidItem — to enforce resize limits.
-
         Layout.minimumWidth: 540
-        Layout.minimumHeight: 550
-    }
-
-    // And update it when the full representation is created:
-    onFullRepresentationItemChanged: {
-        fullViewItem = fullRepresentationItem;
     }
 
     // ══════════════════════════════════════════════════════════════════════
@@ -208,13 +205,37 @@ PlasmoidItem {
         return W.formatTemp(celsius, _tempUnit(), Plasmoid.configuration.roundValues);
     }
 
+    function tempColor(celsius) {
+        if (typeof celsius !== "number" || isNaN(celsius))
+            return Kirigami.Theme.textColor;
+        var unit = _tempUnit();
+        var value = (unit === "F") ? (celsius * 9 / 5 + 32) : celsius;
+        var t = Plasmoid.configuration.roundValues ? Math.round(value) : parseFloat(value.toFixed(1));
+        if (t <= (unit === "F" ? 14 : -10))
+            return "#42a5f5";
+        if (t >= (unit === "F" ? 77 : 25))
+            return "#ef5350";
+        return Kirigami.Theme.textColor;
+    }
+
     function _windUnit() {
         if (Plasmoid.configuration.unitsMode === "kde")
             return Qt.locale().measurementSystem === 1 ? "mph" : "kmh";
         return Plasmoid.configuration.windSpeedUnit || "kmh";
     }
+    function _windUnitText() {
+        var u = _windUnit();
+        if (u === "ms")
+            return i18n("m/s");
+        if (u === "mph")
+            return i18n("mph");
+        if (u === "kn")
+            return i18n("kn");
+        return i18n("km/h");
+    }
     function windValue(kmh) {
-        return W.formatWind(kmh, _windUnit());
+        var v = W.formatWind(kmh, _windUnit());
+        return v === "--" ? v : v + " " + _windUnitText();
     }
 
     function _pressureUnit() {
@@ -222,8 +243,17 @@ PlasmoidItem {
             return Qt.locale().measurementSystem === 1 ? "inHg" : "hPa";
         return Plasmoid.configuration.pressureUnit || "hPa";
     }
+    function _pressureUnitText() {
+        var u = _pressureUnit();
+        if (u === "mmHg")
+            return i18n("mmHg");
+        if (u === "inHg")
+            return i18n("inHg");
+        return i18n("hPa");
+    }
     function pressureValue(hpa) {
-        return W.formatPressure(hpa, _pressureUnit());
+        var v = W.formatPressure(hpa, _pressureUnit());
+        return v === "--" ? v : v + " " + _pressureUnitText();
     }
 
     function uvIndexText(uv) {
@@ -255,7 +285,7 @@ PlasmoidItem {
     // Dominant pollen: "<type>: <level> (<value>)" — open-meteo UPI, scale 0-12
     function pollenText() {
         if (!pollenData || pollenData.length === 0)
-            return "--";
+            return i18n("None");
         var best = null;
         for (var i = 0; i < pollenData.length; i++) {
             var p = pollenData[i];
@@ -265,7 +295,7 @@ PlasmoidItem {
                 best = p;
         }
         if (!best)
-            return "--";
+            return i18n("None");
         var label;
         if (best.value < 2.5)
             label = i18nc("UV index or pollen level", "Low");
@@ -479,9 +509,6 @@ PlasmoidItem {
 
     function moonPhaseGlyph() {
         return Moon.moonPhaseFontIcon();
-    }
-    function moonPhaseSvgUrl() {
-        return Qt.resolvedUrl("../icons/wi-" + Moon.moonPhaseSvgStem() + ".svg");
     }
 
     // ══════════════════════════════════════════════════════════════════════

@@ -36,7 +36,6 @@ QtObject {
         var r = weatherRoot;
         if (!r.hasSelectedTown) {
             r.loading = false;
-            r.updateText = "";
             r.temperatureC = NaN;
             r.apparentC = NaN;
             r.windKmh = NaN;
@@ -148,9 +147,7 @@ QtObject {
                 _retryTimer.interval = _retryDelays[_retryCount];
                 _retryCount++;
                 _retryTimer.restart();
-                weatherRoot.updateText = i18n("Failed: %1 — retrying…", names.join(", "));
             } else {
-                weatherRoot.updateText = i18n("Failed: %1", names.join(", "));
             }
             _failed = [];
             return;
@@ -174,7 +171,7 @@ QtObject {
     function _currentOpenMeteo(chain, idx) {
         var r = weatherRoot;
         var tz = (Plasmoid.configuration.timezone || "").trim();
-        var url = "https://api.open-meteo.com/v1/forecast" + "?latitude=" + Plasmoid.configuration.latitude + "&longitude=" + Plasmoid.configuration.longitude + "&timezone=" + encodeURIComponent(tz.length > 0 ? tz : "auto") + "&current=temperature_2m,apparent_temperature,relative_humidity_2m," + "weather_code,wind_speed_10m,wind_direction_10m,surface_pressure," + "uv_index,snow_depth,is_day" + "&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset";
+        var url = "https://api.open-meteo.com/v1/forecast" + "?latitude=" + Plasmoid.configuration.latitude + "&longitude=" + Plasmoid.configuration.longitude + "&timezone=" + encodeURIComponent(tz.length > 0 ? tz : "auto") + "&current=temperature_2m,apparent_temperature,relative_humidity_2m," + "weather_code,wind_speed_10m,wind_direction_10m,surface_pressure," + "uv_index,snow_depth,is_day" + "&daily=weather_code,temperature_2m_max,temperature_2m_min,temperature_2m_mean,sunrise,sunset";
 
         var req = new XMLHttpRequest();
         req.open("GET", url);
@@ -214,12 +211,12 @@ QtObject {
                         dateStr: d.daily.time[i],
                         maxC: d.daily.temperature_2m_max[i],
                         minC: d.daily.temperature_2m_min[i],
+                        meanC: (d.daily.temperature_2m_mean && !isNaN(d.daily.temperature_2m_mean[i])) ? d.daily.temperature_2m_mean[i] : NaN,
                         code: d.daily.weather_code[i]
                     });
             }
             r.dailyData = nd;
             r.loading = false;
-            r.updateText = i18n("Updated %1 (Open-Meteo)", Qt.formatTime(new Date(), Qt.locale().timeFormat(Locale.ShortFormat)));
         };
         req.send();
     }
@@ -305,7 +302,6 @@ QtObject {
             });
             r.dailyData = nd;
             r.loading = false;
-            r.updateText = i18n("Updated %1 (met.no)", Qt.formatTime(new Date(), Qt.locale().timeFormat(Locale.ShortFormat)));
         };
         req.send();
     }
@@ -416,7 +412,6 @@ QtObject {
                 }
                 r.dailyData = nd;
                 r.loading = false;
-                r.updateText = i18n("Updated %1 (BBC Weather)", Qt.formatTime(new Date(), Qt.locale().timeFormat(Locale.ShortFormat)));
             };
             req.send();
         });

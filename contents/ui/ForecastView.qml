@@ -17,12 +17,6 @@ Item {
     // Set implicit height based on content
     implicitHeight: (weatherRoot && weatherRoot.dailyData.length > 0) ? forecastColumn.height : (emptyLabel.implicitHeight + 40) // extra space for centering
 
-    // Font for weather icons (wind direction glyph)
-    FontLoader {
-        id: wiFont
-        source: Qt.resolvedUrl("../fonts/weathericons-regular-webfont.ttf")
-    }
-
     // Resolved at load time so the path is correct in all rendering contexts
     readonly property url iconsBaseDir: Qt.resolvedUrl("../icons/")
 
@@ -42,15 +36,27 @@ Item {
         font: weatherRoot ? weatherRoot.wf(12, false) : Qt.font({})
     }
 
-    ScrollView {
+    // Scrolls the tab content vertically (positive delta — up)
+    function scrollTab(delta) {
+        var max = Math.max(0, forecastScroll.contentHeight - forecastScroll.height);
+        forecastScroll.contentY = Math.min(max, Math.max(0, forecastScroll.contentY - delta));
+    }
+
+    Flickable {
+        id: forecastScroll
         anchors.fill: parent
         clip: true
-        contentWidth: availableWidth
+        contentWidth: width
+        contentHeight: forecastColumn.height
+        boundsBehavior: Flickable.StopAtBounds
         visible: weatherRoot && weatherRoot.dailyData.length > 0
+        ScrollBar.vertical: ScrollBar {
+            policy: ScrollBar.AsNeeded
+        }
 
         Column {
             id: forecastColumn
-            width: parent.width
+            width: forecastScroll.width
             spacing: 0
 
             Repeater {
@@ -82,15 +88,6 @@ Item {
                             }
                             spacing: 0
 
-                            Kirigami.Icon {
-                                source: forecastRoot.expandedIndex === index ? "arrow-down" : "arrow-right"
-                                width: 14
-                                height: 14
-                                opacity: 0.45
-                                Layout.alignment: Qt.AlignVCenter
-                                Layout.rightMargin: 6
-                            }
-
                             ColumnLayout {
                                 Layout.preferredWidth: 110
                                 Layout.minimumWidth: 110
@@ -110,7 +107,8 @@ Item {
                                         if (parts.length !== 3)
                                             return "";
                                         var d = new Date(parts[0], parts[1] - 1, parts[2]);
-                                        return Qt.locale().dayName(d.getDay(), Locale.LongFormat);
+                                        var n = Qt.locale().dayName(d.getDay(), Locale.LongFormat);
+                                        return n.charAt(0).toUpperCase() + n.slice(1);
                                     }
                                     color: Kirigami.Theme.textColor
                                     font: weatherRoot.wf(12, true)
@@ -120,9 +118,12 @@ Item {
                                         var ds = weatherRoot.dailyData[index].dateStr || "";
                                         if (!ds)
                                             return "";
-                                        var d = new Date(ds);
-                                        var fmt = Qt.locale().dateFormat(Locale.ShortFormat);
-                                        return Qt.formatDate(d, fmt);
+                                        var parts = ds.split("-");
+                                        if (parts.length !== 3)
+                                            return "";
+                                        var d = new Date(parts[0], parts[1] - 1, parts[2]);
+                                        var loc = Qt.locale();
+                                        return (d.getDate() < 10 ? "0" : "") + d.getDate() + " " + loc.monthName(d.getMonth(), Locale.LongFormat);
                                     }
                                     color: Kirigami.Theme.textColor
                                     opacity: 0.42
@@ -154,23 +155,44 @@ Item {
                             }
 
                             RowLayout {
+                                id: dayTempRow
                                 spacing: 2
                                 Layout.alignment: Qt.AlignRight
+
+                                readonly property real singleTemp: {
+                                    var m = weatherRoot.dailyData[index].meanC;
+                                    if (typeof m === "number" && !isNaN(m))
+                                        return m;
+                                    var mx = weatherRoot.dailyData[index].maxC;
+                                    var mn = weatherRoot.dailyData[index].minC;
+                                    if (typeof mx === "number" && !isNaN(mx) && mx === mn)
+                                        return mx;
+                                    return NaN;
+                                }
+
                                 Label {
+                                    visible: !isNaN(dayTempRow.singleTemp)
+                                    text: weatherRoot.tempValue(dayTempRow.singleTemp)
+                                    color: weatherRoot.tempColor(dayTempRow.singleTemp)
+                                    font: weatherRoot.wf(12, true)
+                                }
+                                Label {
+                                    visible: isNaN(dayTempRow.singleTemp)
                                     text: weatherRoot.tempValue(weatherRoot.dailyData[index].minC)
-                                    color: "#42a5f5"
-                                    opacity: 0.48
+                                    color: weatherRoot.tempColor(weatherRoot.dailyData[index].minC)
                                     font: weatherRoot.wf(12, false)
                                 }
                                 Label {
+                                    visible: isNaN(dayTempRow.singleTemp)
                                     text: "/"
                                     color: Kirigami.Theme.textColor
                                     opacity: 0.22
                                     font: weatherRoot.wf(12, false)
                                 }
                                 Label {
+                                    visible: isNaN(dayTempRow.singleTemp)
                                     text: weatherRoot.tempValue(weatherRoot.dailyData[index].maxC)
-                                    color: "#ff6e40"
+                                    color: weatherRoot.tempColor(weatherRoot.dailyData[index].maxC)
                                     font: weatherRoot.wf(12, true)
                                 }
                             }
@@ -198,35 +220,98 @@ Item {
                     // ── inline hourly panel ─────────────────────────────
                     Rectangle {
                         width: parent.width
-                        height: forecastRoot.expandedIndex === index ? 240 : 0
+                        height: forecastRoot.expandedIndex === index ? 140 : 0
                         visible: height > 0
                         clip: true
                         color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.04)
-                        Behavior on height {
-                            NumberAnimation {
-                                duration: 200
-                                easing.type: Easing.InOutQuad
+
+                        Item {
+                            anchors.fill: parent
+                            anchors.margins: 8
+                            visible: !weatherRoot || weatherRoot.hourlyData.length === 0
+
+                            Row {
+                                id: skeletonRow
+                                spacing: 6
+                                height: parent.height
+                                property real pulse: 0.5
+
+                                SequentialAnimation on pulse {
+                                    running: skeletonRow.visible
+                                    loops: Animation.Infinite
+
+                                    NumberAnimation {
+                                        from: 0.5
+                                        to: 1.0
+                                        duration: 650
+                                        easing.type: Easing.InOutSine
+                                    }
+                                    NumberAnimation {
+                                        from: 1.0
+                                        to: 0.5
+                                        duration: 650
+                                        easing.type: Easing.InOutSine
+                                    }
+                                }
+
+                                Repeater {
+                                    model: 5
+
+                                    delegate: Rectangle {
+                                        width: 100
+                                        height: 100
+                                        radius: 8
+                                        color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
+                                        opacity: skeletonRow.pulse
+                                    }
+                                }
                             }
                         }
 
-                        Label {
-                            anchors.centerIn: parent
-                            visible: !weatherRoot || weatherRoot.hourlyData.length === 0
-                            text: i18n("Loading hourly data…")
-                            color: Kirigami.Theme.textColor
-                            opacity: 0.32
-                            font: weatherRoot ? weatherRoot.wf(11, false) : Qt.font({})
-                        }
-
-                        ScrollView {
+                        Flickable {
+                            id: hourlyFlick
                             anchors.fill: parent
                             anchors.margins: 8
                             visible: weatherRoot && weatherRoot.hourlyData.length > 0
                             clip: true
-                            ScrollBar.vertical.policy: ScrollBar.AlwaysOff
-                            ScrollBar.horizontal.policy: ScrollBar.AsNeeded
+                            contentWidth: hourlyRow.width
+                            contentHeight: height
+                            boundsBehavior: Flickable.StopAtBounds
+                            flickableDirection: Flickable.HorizontalFlick
+                            ScrollBar.horizontal: ScrollBar {
+                                policy: ScrollBar.AsNeeded
+                            }
+
+                            // Wheel: horizontal scroll first, then the tab content
+                            WheelHandler {
+                                onWheel: (event) => {
+                                    var dx = event.angleDelta.x;
+                                    var dy = event.angleDelta.y;
+                                    if (dx === 0 && dy === 0) {
+                                        dx = event.pixelDelta.x;
+                                        dy = event.pixelDelta.y;
+                                    }
+                                    var maxH = Math.max(0, hourlyFlick.contentWidth - hourlyFlick.width);
+                                    if (dx !== 0)
+                                        hourlyFlick.contentX = Math.min(maxH, Math.max(0, hourlyFlick.contentX + dx));
+                                    if (dy !== 0) {
+                                        if (dx !== 0) {
+                                            forecastRoot.scrollTab(dy);
+                                        } else {
+                                            var rest = -dy;
+                                            var target = Math.min(maxH, Math.max(0, hourlyFlick.contentX + rest));
+                                            rest -= target - hourlyFlick.contentX;
+                                            hourlyFlick.contentX = target;
+                                            if (rest !== 0)
+                                                forecastRoot.scrollTab(-rest);
+                                        }
+                                    }
+                                    event.accepted = true;
+                                }
+                            }
 
                             Row {
+                                id: hourlyRow
                                 spacing: 6
                                 height: parent.height
 
@@ -236,7 +321,7 @@ Item {
                                     delegate: Rectangle {
                                         required property var modelData
                                         width: 100
-                                        height: 200
+                                        height: 100
                                         radius: 8
                                         color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.08)
                                         border.color: Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.12)
@@ -249,7 +334,55 @@ Item {
                                             }
                                             spacing: 4
 
-                                            // Fix bug with time formatting – formatted according to system locale (12h/24h)
+                                            Item {
+                                                Layout.fillWidth: true
+                                                Layout.fillHeight: true
+                                            }
+
+                                            RowLayout {
+                                                Layout.fillWidth: true
+                                                spacing: 2
+
+                                                Kirigami.Icon {
+                                                    Layout.alignment: Qt.AlignVCenter
+                                                    source: {
+                                                        // Derive night flag from the hour vs sunrise/sunset
+                                                        var isNight = false;
+                                                        if (modelData.hour && modelData.hour !== "--") {
+                                                            var parts = modelData.hour.split(":");
+                                                            if (parts.length >= 2) {
+                                                                var hMins = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+                                                                function parseSunMins(t) {
+                                                                    if (!t || t === "--") return -1;
+                                                                    var p = t.split(":");
+                                                                    return p.length < 2 ? -1 : parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
+                                                                }
+                                                                var rise = parseSunMins(weatherRoot ? weatherRoot.sunriseTimeText : "--");
+                                                                var set_ = parseSunMins(weatherRoot ? weatherRoot.sunsetTimeText : "--");
+                                                                if (rise >= 0 && set_ >= 0)
+                                                                    isNight = hMins < rise || hMins >= set_;
+                                                            }
+                                                        }
+                                                        return W.weatherCodeToIcon(modelData.code || 0, isNight);
+                                                    }
+                                                    Layout.preferredWidth: 48
+                                                    Layout.preferredHeight: 48
+                                                }
+
+                                                Label {
+                                                    Layout.fillWidth: true
+                                                    Layout.alignment: Qt.AlignVCenter
+                                                    horizontalAlignment: Text.AlignLeft
+                                                    fontSizeMode: Text.HorizontalFit
+                                                    minimumPixelSize: 8
+                                                    text: weatherRoot ? weatherRoot.tempValue(modelData.tempC) : "--"
+                                                    color: Kirigami.Theme.textColor
+                                                    font: weatherRoot ? weatherRoot.wf(11, true) : Qt.font({
+                                                        bold: true
+                                                    })
+                                                }
+                                            }
+
                                             Label {
                                                 Layout.alignment: Qt.AlignHCenter
                                                 text: {
@@ -264,97 +397,17 @@ Item {
                                                         return modelData.hour;
                                                     var d = new Date();
                                                     d.setHours(h, m, 0, 0);
-                                                    return Qt.formatTime(d, Qt.locale().timeFormat(Locale.ShortFormat));
+                                                    return Qt.formatTime(d, Qt.locale().timeFormat(Locale.ShortFormat)).replace(/^0/, "");
                                                 }
                                                 color: Kirigami.Theme.textColor
                                                 opacity: 0.52
                                                 font: weatherRoot ? weatherRoot.wf(9, false) : Qt.font({})
                                             }
 
-                                            Kirigami.Icon {
-                                                Layout.alignment: Qt.AlignHCenter
-                                                source: {
-                                                    // Derive night flag from the hour vs sunrise/sunset
-                                                    var isNight = false;
-                                                    if (modelData.hour && modelData.hour !== "--") {
-                                                        var parts = modelData.hour.split(":");
-                                                        if (parts.length >= 2) {
-                                                            var hMins = parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
-                                                            function parseSunMins(t) {
-                                                                if (!t || t === "--") return -1;
-                                                                var p = t.split(":");
-                                                                return p.length < 2 ? -1 : parseInt(p[0], 10) * 60 + parseInt(p[1], 10);
-                                                            }
-                                                            var rise = parseSunMins(weatherRoot ? weatherRoot.sunriseTimeText : "--");
-                                                            var set_ = parseSunMins(weatherRoot ? weatherRoot.sunsetTimeText : "--");
-                                                            if (rise >= 0 && set_ >= 0)
-                                                                isNight = hMins < rise || hMins >= set_;
-                                                        }
-                                                    }
-                                                    return W.weatherCodeToIcon(modelData.code || 0, isNight);
-                                                }
-                                                Layout.preferredWidth: 48
-                                                Layout.preferredHeight: 48
+                                            Item {
+                                                Layout.fillHeight: true
                                             }
 
-                                            Label {
-                                                Layout.alignment: Qt.AlignHCenter
-                                                text: weatherRoot ? weatherRoot.tempValue(modelData.tempC) : "--"
-                                                color: Kirigami.Theme.textColor
-                                                font: weatherRoot ? weatherRoot.wf(11, true) : Qt.font({
-                                                    bold: true
-                                                })
-                                            }
-
-                                            // Wind speed + direction (using font glyph for direction)
-                                            RowLayout {
-                                                Layout.alignment: Qt.AlignHCenter
-                                                spacing: 4
-                                                Label {
-                                                    text: weatherRoot && modelData.windKmh !== undefined ? weatherRoot.windValue(modelData.windKmh) : "--"
-                                                    color: Kirigami.Theme.textColor
-                                                    opacity: 0.55
-                                                    font: weatherRoot ? weatherRoot.wf(9, false) : Qt.font({})
-                                                }
-                                                Text {
-                                                    visible: weatherRoot && !isNaN(modelData.windDeg)
-                                                    text: W.windDirectionGlyph(modelData.windDeg)
-                                                    font.family: wiFont.status === FontLoader.Ready ? wiFont.font.family : ""
-                                                    font.pixelSize: 20  // adjust to match visual size
-                                                    color: Kirigami.Theme.textColor
-                                                    Layout.alignment: Qt.AlignVCenter
-                                                }
-                                            }
-
-                                            // Precipitation probability
-                                            RowLayout {
-                                                Layout.alignment: Qt.AlignHCenter
-                                                spacing: 3
-                                                Kirigami.Icon {
-                                                    source: {
-                                                        var th = forecastRoot.widgetIconTheme;
-                                                        if (th === "kde" || th === "wi-font")
-                                                            th = "symbolic";
-                                                        return forecastRoot.iconsBaseDir + th + "/32/wi-umbrella.svg";
-                                                    }
-                                                    isMask: true
-                                                    color: "#5ea8ff"
-                                                    Layout.preferredWidth: 32
-                                                    Layout.preferredHeight: 32
-                                                    Layout.alignment: Qt.AlignVCenter
-                                                }
-                                                Label {
-                                                    text: {
-                                                        var pp = modelData.precipProb;
-                                                        if (pp !== undefined && pp !== null && !isNaN(pp))
-                                                            return Math.round(pp) + "%";
-                                                        var h = modelData.humidity;
-                                                        return (!isNaN(h) && h !== undefined) ? Math.round(h) + "%" : "--";
-                                                    }
-                                                    color: "#5ea8ff"
-                                                    font: weatherRoot ? weatherRoot.wf(9, false) : Qt.font({})
-                                                }
-                                            }
                                         }
                                     }
                                 }
