@@ -18,9 +18,4 @@ ConfigModel {
         icon: "preferences-desktop-theme"
         source: "configAppearance.qml"
     }
-    ConfigCategory {
-        name: i18n("About widget")
-        icon: "help-about"
-        source: "configAbout.qml"
-    }
 }
