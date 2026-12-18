@@ -553,7 +553,7 @@ Item {
             //      first number  = colorful icon gap (px)
             //      second number = symbolic icon gap (px)
             // vertical type 0: no gap — icon and temperature sit flush side-by-side
-            columnSpacing: compactRoot.simpleLayoutType === 0 ? (compactRoot.vertical ? 0 : (compactRoot.simpleIconStyle === "colorful" ? 6 : 8)) : 0
+            columnSpacing: compactRoot.simpleLayoutType === 0 ? (compactRoot.vertical ? 0 : (compactRoot.simpleIconStyle === "colorful" ? 3 : 5)) : 0
 
             // ↓↓ EDIT the two numbers below to adjust the gap between icon and temperature
             //    in stacked (type 1) simple mode layout:
@@ -668,7 +668,7 @@ Item {
                 Text {
                     id: tempText
                     anchors.fill: parent
-                    text: compactRoot.weatherRoot ? compactRoot.weatherRoot.tempValue(compactRoot.weatherRoot.temperatureC) : "--"
+                    text: compactRoot.weatherRoot ? compactRoot.weatherRoot.tempValue(compactRoot.weatherRoot.temperatureC) : ""
                     font.family: Kirigami.Theme.defaultFont.family
                     font.pixelSize: compactRoot.simpleFontSz
                     fontSizeMode: Text.FixedSize
@@ -747,7 +747,7 @@ Item {
                     Label {
                         id: compressedBadge
                         anchors.centerIn: parent
-                        text: compactRoot.weatherRoot ? compactRoot.weatherRoot.tempValue(compactRoot.weatherRoot.temperatureC) : "--"
+                        text: compactRoot.weatherRoot ? compactRoot.weatherRoot.tempValue(compactRoot.weatherRoot.temperatureC) : ""
                         // Badge font ≈ 28 % of the square side; min 8 px
                         // Respect Font Size setting; auto = 40% of square side
                         // Auto: squareSide / 3 ≈ 16 px when squareSide = 48 px
