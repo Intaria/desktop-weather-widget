@@ -25,20 +25,13 @@
     <entry name="altitudeUnit" type="String"><default>m</default></entry>
     <entry name="apparentTemperatureMode" type="String"><default>apparent</default></entry>
 
-    <entry name="panelWidth" type="Int"><default>0</default></entry>
-
     <entry name="forecastLayout" type="String"><default>rows</default></entry>
     <entry name="forecastDays" type="Int"><default>5</default><min>3</min><max>7</max></entry>
     <entry name="roundValues" type="Bool"><default>true</default></entry>
     <entry name="animateTransitions" type="Bool"><default>true</default></entry>
-
-    <entry name="panelInfoMode"    type="String"><default>single</default></entry>
     <!-- multiline mode: number of visible rows and scroll animation toggle -->
 
     <!-- Simple mode (panel) options – new -->
-    <entry name="panelSimpleLayoutType" type="Int"><default>0</default></entry>
-    <entry name="panelSimpleHorizontalContent" type="String"><default>both</default></entry>
-    <entry name="panelSimpleWidgetOrder" type="Int"><default>0</default></entry>
     <entry name="panelSimpleIconStyle" type="String"><default>symbolic</default></entry>
         <!-- Simple mode manual sizing -->
     <entry name="simpleIconSizeMode" type="String"><default>auto</default></entry>
@@ -63,13 +56,7 @@
     <!-- panelItemOrder: semicolon-separated enabled tokens in display order -->
     <!-- Valid tokens: location, condition, temperature, suntimes, wind,
     feelslike, humidity, pressure, moonphase            -->
-    <entry name="panelItemOrder" type="String"><default>location;temperature;humidity</default></entry>
-    <entry name="panelItemIcons" type="String"><default>location=1;condition=1;temperature=1;suntimes=1;wind=1;feelslike=1;humidity=1;pressure=1;moonphase=1</default></entry>
-    <entry name="panelSeparator" type="String"><default> • </default></entry>
-    <entry name="panelItemSpacing" type="Int"><default>5</default><min>0</min><max>32</max></entry>
     <entry name="panelFillWidth" type="Bool"><default>false</default></entry>
-    <entry name="panelIconSizeMode" type="String"><default>auto</default></entry>
-    <entry name="panelIconSizeManual" type="Int"><default>22</default><min>12</min><max>48</max></entry>
 
     <entry name="refreshIntervalMinutes" type="Int"><default>15</default><min>5</min><max>180</max></entry>
     <entry name="autoRefresh" type="Bool"><default>true</default></entry>
