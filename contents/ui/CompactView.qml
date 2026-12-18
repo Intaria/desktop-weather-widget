@@ -307,7 +307,7 @@ Item {
                 delegate: RowLayout {
                     id: slRowItem
                     required property var modelData
-                    spacing: 5
+                    spacing: 2
 
                     Text {
                         visible: slRowItem.modelData.glyphVis && slRowItem.modelData.glyphType === "wi"
